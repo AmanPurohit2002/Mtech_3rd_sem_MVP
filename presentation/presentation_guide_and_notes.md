@@ -56,8 +56,8 @@
 ### Slide 9: Module 5 — Explainable AI (SHAP) & Contextual Guidance
 > *"To ensure transparency, we compute local TreeSHAP values for every prediction. For example, for a gig worker with volatile balances, the model identifies low balance and high spending velocity as top risk drivers, automatically translating these feature attributions into plain English alerts advising the user to hold funds or deposit a specific amount before scheduled debits."*
 
-### Slide 10: 180-Day Multi-Agent Simulation Results
-> *"In our 180-day holdout simulation: A fixed heuristic rule saved only Rs. 1,400. An unconstrained RL agent accumulated Rs. 51,850 but caused 66 dangerous overdrafts. Our Guardrail-Protected RL Agent accumulated Rs. 43,350 in automated savings while triggering 84 timely safety vetoes—achieving a flawless record of zero overdrafts."*
+### Slide 10: Held-Out Multi-Agent Simulation Results (67 Days, Realistic Forecast Error)
+> *"In our 67-day held-out simulation—where the agent and guardrail see only the LSTM forecast while actual spending comes from held-out data—a fixed rule saved Rs. 500. An unconstrained Q-learning agent saved Rs. 14,725 but caused 17 agent-induced buffer breaches and 21 overdraft days; adding the Guardrail vetoed 14 unsafe transfers, eliminating all agent-induced breaches while preserving Rs. 7,650 in savings. Our Stable-Baselines3 PPO agent learned a conservative policy that saved Rs. 1,675 (3.35x the fixed rule) with zero overdrafts."*
 
 ### Slide 11: Summary of Work Done in Phase III
 > *"To summarize Semester 3: We have successfully accomplished the literature survey, data synthesis, dual ML/DL model training, guardrail safety mathematical formulation, SHAP explainability, live FastAPI dashboard prototyping, and complete documentation in our Technical Report and LaTeX Report."*
@@ -78,10 +78,10 @@
 
 ## 🎓 Key Viva Questions & Answers (Defense Preparation)
 
-### Q1: What is ROC-AUC and what does 0.9873 mean?
-* **Answer**: ROC-AUC stands for **Area Under the Receiver Operating Characteristic Curve**. It measures the classifier's ability to discriminate between penalty risk cases and safe cases across all probability decision thresholds. A score of **0.9873 (out of 1.0)** means that for 98.73% of random pairs (one actual penalty case, one safe case), the model ranks the penalty case with a higher risk score.
+### Q1: What is ROC-AUC and what does 0.9905 mean?
+* **Answer**: ROC-AUC stands for **Area Under the Receiver Operating Characteristic Curve**. It measures the classifier's ability to discriminate between penalty risk cases and safe cases across all probability decision thresholds. A score of **0.9905 (out of 1.0)** on unseen customers and a later time period means that for 99.05% of random pairs (one actual penalty case, one safe case), the model ranks the penalty case with a higher risk score.
 
-### Q2: Why is Recall (98.07%) more important than Precision for this use case?
+### Q2: Why is Recall (98.10%) more important than Precision for this use case?
 * **Answer**: In financial penalty prevention, a **False Negative** (failing to predict an overdraft) costs the user a direct monetary penalty (e.g. ₹350–₹750 bounce fee). A **False Positive** (over-cautious alert) only causes a temporary pause on automated savings with no financial loss. Hence, maximizing Recall protects the user from monetary harm.
 
 ### Q3: Why combine LSTM, XGBoost, and Guardrails instead of a single model?

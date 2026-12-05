@@ -9,9 +9,10 @@ venv/
 data/*.csv
 data/*.db
 
-# Backups and archives
+# Backups and archives (trained PPO agent in models/ is a .zip and IS tracked)
 backups/
-*.zip
+/*.zip
+report/*.zip
 
 # Training logs
 logs/

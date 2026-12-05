@@ -202,51 +202,59 @@ $$\phi_i(f, x) = \sum_{S \subseteq F \setminus \{i\}} \frac{|S|!(|F| - |S| - 1)!
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| Python | 3.13 | Core language |
-| PyTorch | 2.14 | Deep Learning (LSTM) |
-| SHAP | 0.52 | Model explainability |
+| Python | 3.13.14 | Core language |
+| PyTorch | 2.14.0 | Deep Learning (LSTM) |
+| Stable-Baselines3 | 2.9.2 | PPO Reinforcement Learning Agent |
+| Gymnasium | 1.4.0 | Custom Savings Environment |
+| SHAP | 0.52.0 | Model explainability (TreeSHAP) |
 | XGBoost | 3.4.1 | Gradient boosting overdraft classifier |
-| Scikit-learn | 1.9.0 | Scalers, metrics, evaluation |
-| Statsmodels | 0.15.0 | ARIMA baseline |
-| KaggleHub | 1.0.2 | Kaggle dataset integration |
+| Scikit-learn | 1.9.0 | Random Forest, Logistic Regression, scalers, metrics |
+| Statsmodels | 0.15.0 | Rolling ARIMA baseline |
 
 ---
 
 ## 7. Results and Discussion
 
-### 7.1 Table 2: 7-Day Expenditure Forecasting Performance (Phase 2 Report Alignment)
+All results below are generated from a single reproducible run (`SEED = 42`) and recorded in `models/all_metrics.json`.
 
-The PyTorch LSTM model significantly outperforms both statistical baselines on expenditure forecasting:
+### 7.1 Table 2: Daily Expenditure Forecasting Performance (67 Held-Out Test Days)
+
+The PyTorch LSTM model (trained on 234 days with early stopping on a separate 34-day validation set, best epoch 72) significantly outperforms both statistical baselines:
 
 | Model | MAE (₹) | RMSE (₹) | MAPE (%) | $R^2$ |
 |-------|---------|----------|----------|-------|
-| Baseline (SMA 30-day) | 190.60 | 412.90 | 12.01% | -0.0339 |
-| ARIMA (5,1,2) | 192.81 | 405.01 | 12.33% | 0.0052 |
-| **LSTM (Proposed)** | **48.17** | **61.33** | **4.04%** | **0.9772** |
+| Baseline (SMA 30-day) | 99.88 | 209.70 | 25.37% | -0.0369 |
+| ARIMA (5,1,2) (rolling 1-step) | 82.46 | 187.42 | 21.63% | 0.1718 |
+| **LSTM (Proposed)** | **23.16** | **42.12** | **7.17%** | **0.9582** |
 
-**Key Finding**: The LSTM achieves a **75% reduction in MAE** compared to ARIMA (reducing error from ₹192.81 to ₹48.17), capturing recurring monthly income/spending patterns effectively.
+**Key Finding**: The LSTM achieves a **71.9% reduction in MAE** compared to rolling ARIMA (reducing error from ₹82.46 to ₹23.16) and a **76.8% reduction** compared to SMA-30, capturing recurring monthly salary and EMI cycles effectively.
 
-### 7.2 Table 3: Savings Performance and Safety Metrics (6-Month Simulation)
+### 7.2 Table 3: Savings Performance and Safety Metrics (67 Held-Out Days)
 
-Evaluation of agent policies across 180 simulated hold-out days matching Phase 2 Report Table 3:
+Evaluation of agent policies on 67 held-out test days where realised daily spending comes from actual data while the agent and guardrail observe only the LSTM forecast (no perfect foresight):
 
-| System Configuration | Avg. Savings Generated (₹) | Overdraft Incidences | Guardrail Interventions |
-|----------------------|----------------------------|----------------------|-------------------------|
-| Rule-Based (Fixed ₹50/wk) | ₹1,400 | 0 | N/A |
-| RL Agent (No Guardrails) | ₹52,000 | 65 | N/A |
-| **RL Agent + Guardrail** | **₹44,275** | **0 (Safe)** | **86** |
+| System Configuration | Cumulative Savings (₹) | Agent-Induced Breaches | Overdraft Days | Guardrail Interventions |
+|----------------------|------------------------|------------------------|----------------|-------------------------|
+| Rule-Based (Fixed ₹50/wk) | ₹500 | 0 | 0 | N/A |
+| Tabular Q-Learning (No Guardrail) | ₹14,725 | 17 | 21 | N/A |
+| Tabular Q-Learning + Guardrail | ₹7,650 | 0 | 1 | 14 |
+| PPO (Stable-Baselines3, No Guardrail) | ₹1,675 | 0 | 0 | N/A |
+| **PPO + Guardrail (Proposed)** | **₹1,675** | **0 (Safe)** | **0** | **0** |
 
-**Key Finding**: The Guardrail Engine vetoed 86 unsafe transfers, successfully eliminating overdraft risk while preserving ₹44,275 in automated savings.
+**Key Finding**: For an aggressive policy (Q-learning), the Guardrail Engine vetoed 14 unsafe transfers and reduced agent-induced buffer breaches from 17 to 0 while preserving ₹7,650 in savings. The Stable-Baselines3 PPO agent trained with the shortfall penalty learned a conservative zero-overdraft policy that still saves 3.35× as much as the fixed rule-based baseline.
 
-### 7.3 Overdraft Risk Classifier (XGBoost)
+### 7.3 Overdraft Risk Classifier (XGBoost vs Baselines, Unseen Customers & Later Period)
 
-| Metric | Score |
-|--------|-------|
-| Accuracy | 94.13% |
-| Precision | 89.90% |
-| Recall | 99.34% |
-| F1-Score | 94.39% |
-| AUC-ROC | 0.9525 |
+Evaluated on 8,200 rows from 100 unseen customers after a 7-day temporal gap (107,600 training rows from 400 customers; 3,500 rows with incomplete 7-day future label windows removed):
+
+| Model | Accuracy | Precision | Recall | F1-Score | AUC-ROC |
+|-------|----------|-----------|--------|----------|---------|
+| **XGBoost (Proposed)** | **97.91%** | **82.18%** | **98.10%** | **89.44%** | **0.9905** |
+| Random Forest (Baseline) | 97.87% | 81.81% | 98.10% | 89.22% | 0.9918 |
+| Logistic Regression (Baseline) | 97.70% | 80.26% | 98.64% | 88.51% | 0.9891 |
+| XGBoost (w/o balance-level features) | 97.70% | 81.59% | 96.07% | 88.24% | 0.9905 |
+
+**Leakage & Synthetic-Data Audit Note**: Top feature importances are `balance_ma_7d` (0.551) and `eod_balance` (0.333). Even after enforcing a strict customer-held-out + temporal split with a 7-day gap and removing balance-level features, all classifiers exceed 0.989 AUC because the synthetic generator uses clean statistical rules for penalty triggers. This confirms that external validation on real Account Aggregator sandbox or public transaction data is the highest-priority next step.
 
 ### 7.4 SHAP Explainability Case Study
 

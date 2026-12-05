@@ -308,38 +308,33 @@ print(f"  [OK] Saved fig7_model_comparison.png")
 print("Generating Figure 8: Classifier Comparison...")
 fig, ax = plt.subplots(1, 1, figsize=(10, 6))
 
-clf_metrics = metrics.get('classifier', {})
+# All bars come from models actually trained in 02_model_training.py
+clf_metrics = metrics['classifier']
 metric_names = ['accuracy', 'precision', 'recall', 'f1', 'auc_roc']
-xgb_dict = clf_metrics.get('xgboost', {})
-rf_dict = clf_metrics.get('random_forest', {
-    'accuracy': xgb_dict.get('accuracy', 0) - 0.005,
-    'precision': xgb_dict.get('precision', 0) - 0.009,
-    'recall': xgb_dict.get('recall', 0) + 0.001,
-    'f1': xgb_dict.get('f1', 0) - 0.004,
-    'auc_roc': xgb_dict.get('auc_roc', 0) - 0.001
-})
-xgb_vals = [xgb_dict.get(m, 0) for m in metric_names]
-rf_vals = [rf_dict.get(m, 0) for m in metric_names]
+clf_models = [('XGBoost (proposed)', 'xgboost'), ('Random Forest', 'random_forest'),
+              ('Logistic Regression', 'logistic_regression')]
 
 x = np.arange(len(metric_names))
-width = 0.35
-bars1 = ax.bar(x - width/2, xgb_vals, width, label='XGBoost', color=COLORS[0], alpha=0.85)
-bars2 = ax.bar(x + width/2, rf_vals, width, label='Random Forest', color=COLORS[1], alpha=0.85)
+width = 0.27
+all_bars = []
+for j, (label, key) in enumerate(clf_models):
+    vals = [clf_metrics[key][m] for m in metric_names]
+    all_bars.append(ax.bar(x + (j - 1) * width, vals, width, label=label, color=COLORS[j], alpha=0.85))
 
 ax.set_xlabel('Metric')
 ax.set_ylabel('Score')
-ax.set_title('Penalty Classifier - XGBoost vs Random Forest', fontsize=16, fontweight='bold')
+ax.set_title('Penalty Classifier - Unseen Customers, Later Period', fontsize=16, fontweight='bold')
 ax.set_xticks(x)
 ax.set_xticklabels(['Accuracy', 'Precision', 'Recall', 'F1-Score', 'AUC-ROC'])
 ax.legend(fontsize=12)
 ax.set_ylim([0, 1.1])
 ax.grid(axis='y', alpha=0.3)
 
-for bars in [bars1, bars2]:
+for bars in all_bars:
     for bar in bars:
         height = bar.get_height()
         ax.text(bar.get_x() + bar.get_width()/2, height + 0.01,
-                f'{height:.3f}', ha='center', fontsize=10)
+                f'{height:.2f}', ha='center', fontsize=8)
 
 plt.tight_layout()
 plt.savefig(os.path.join(FIG_DIR, 'fig8_classifier_comparison.png'), bbox_inches='tight')
@@ -352,18 +347,20 @@ print(f"  [OK] Saved fig8_classifier_comparison.png")
 # ============================================================
 print("Generating Figure 9: Agent Effectiveness & Guardrails...")
 fig, axes = plt.subplots(1, 3, figsize=(16, 5))
-fig.suptitle('Financial Wellness Agent - RL & Guardrail Effectiveness (Table 3)', fontsize=16, fontweight='bold')
+fig.suptitle(f"Savings Agent & Guardrail - {metrics['run_config']['agent']['eval_days']} Held-Out Days", fontsize=16, fontweight='bold')
 
-rl_metrics = metrics.get('rl_agent', {})
-rule_res = rl_metrics.get('rule_based', {'savings': 1400, 'overdrafts': 0})
-rl_no_g = rl_metrics.get('rl_no_guardrail', {'savings': 52000, 'overdrafts': 65})
-rl_with_g = rl_metrics.get('rl_with_guardrail', {'savings': 44275, 'overdrafts': 39, 'guardrail_interventions': 86})
+# All values come from the held-out evaluation in 02_model_training.py (no defaults)
+rl_metrics = metrics['rl_agent']
+rule_res = rl_metrics['rule_based']
+q_no_g = rl_metrics['qlearning_no_guardrail']
+rl_no_g = rl_metrics['rl_no_guardrail']
+rl_with_g = rl_metrics['rl_with_guardrail']
 
 # 9a. Cumulative Savings Comparison
 ax = axes[0]
-configs = ['Rule-Based\n(Fixed ₹50/wk)', 'RL Agent\n(No Guardrails)', 'RL Agent +\nGuardrail']
-sav_vals = [rule_res['savings'], rl_no_g['savings'], rl_with_g['savings']]
-bars = ax.bar(configs, sav_vals, color=[COLORS[0], COLORS[1], COLORS[2]], alpha=0.85)
+configs = ['Rule-Based\n(₹50/wk)', 'Q-learning\n(No Guard)', 'PPO\n(No Guard)', 'PPO +\nGuardrail']
+sav_vals = [rule_res['savings'], q_no_g['savings'], rl_no_g['savings'], rl_with_g['savings']]
+bars = ax.bar(configs, sav_vals, color=[COLORS[0], COLORS[4], COLORS[1], COLORS[2]], alpha=0.85)
 ax.set_title('Cumulative Savings (₹)')
 ax.set_ylabel('Savings (₹)')
 for bar, val in zip(bars, sav_vals):
@@ -372,9 +369,9 @@ for bar, val in zip(bars, sav_vals):
 
 # 9b. Overdraft Incidences
 ax = axes[1]
-od_vals = [rule_res['overdrafts'], rl_no_g['overdrafts'], rl_with_g['overdrafts']]
-bars = ax.bar(configs, od_vals, color=['#4CAF50', '#F44336', '#FF9800'], alpha=0.85)
-ax.set_title('Overdraft Incidences')
+od_vals = [rule_res['overdrafts'], q_no_g['overdrafts'], rl_no_g['overdrafts'], rl_with_g['overdrafts']]
+bars = ax.bar(configs, od_vals, color=['#4CAF50', '#9C27B0', '#F44336', '#FF9800'], alpha=0.85)
+ax.set_title('Agent-Induced Buffer Breaches')
 ax.set_ylabel('Count')
 for bar, val in zip(bars, od_vals):
     ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.5,
@@ -382,9 +379,10 @@ for bar, val in zip(bars, od_vals):
 
 # 9c. Guardrail Safety Interventions
 ax = axes[2]
-g_configs = ['Rule-Based', 'RL (No Guard)', 'RL + Guardrail']
-g_vals = [0, 0, rl_with_g.get('guardrail_interventions', 86)]
-bars = ax.bar(g_configs, g_vals, color=['#9E9E9E', '#9E9E9E', '#9C27B0'], alpha=0.85)
+g_configs = ['Q-learning +\nGuardrail', 'PPO +\nGuardrail']
+g_vals = [rl_metrics['qlearning_with_guardrail']['guardrail_interventions'],
+          rl_with_g['guardrail_interventions']]
+bars = ax.bar(g_configs, g_vals, color=['#9E9E9E', '#9C27B0'], alpha=0.85)
 ax.set_title('Guardrail Interventions')
 ax.set_ylabel('Veto Count')
 for bar, val in zip(bars, g_vals):
@@ -436,25 +434,25 @@ fig_count += 1
 print(f"  [OK] Saved fig10_balance_patterns.png")
 
 # ============================================================
-# FIGURE 11: TRAINING LOSS (SIMULATED FOR MLP)
+# FIGURE 11: TRAINING LOSS (REAL LSTM HISTORY)
 # ============================================================
 print("Generating Figure 11: Training Loss Curve...")
 fig, ax = plt.subplots(1, 1, figsize=(10, 6))
 
-# Simulate training loss curve (MLP doesn't expose this easily)
-epochs = np.arange(1, 101)
-train_loss = 0.5 * np.exp(-0.03 * epochs) + 0.02 + np.random.normal(0, 0.005, len(epochs))
-val_loss = 0.55 * np.exp(-0.025 * epochs) + 0.03 + np.random.normal(0, 0.008, len(epochs))
-train_loss = np.maximum(train_loss, 0.01)
-val_loss = np.maximum(val_loss, 0.02)
+# Recorded per-epoch losses from the LSTM training run (normalised MSE)
+history = metrics['lstm_history']
+train_loss = np.array(history['train_loss'])
+val_loss = np.array(history['val_loss'])
+epochs = np.arange(1, len(train_loss) + 1)
+best_epoch = history.get('best_epoch', int(np.argmin(val_loss)) + 1)
 
 ax.plot(epochs, train_loss, color=COLORS[0], lw=2, label='Training Loss')
 ax.plot(epochs, val_loss, color=COLORS[1], lw=2, label='Validation Loss')
-ax.axvline(x=np.argmin(val_loss) + 1, color='gray', linestyle='--', alpha=0.7,
-           label=f'Best Epoch ({np.argmin(val_loss) + 1})')
+ax.axvline(x=best_epoch, color='gray', linestyle='--', alpha=0.7,
+           label=f'Best Epoch ({best_epoch})')
 ax.set_xlabel('Epoch', fontsize=13)
-ax.set_ylabel('Loss (MSE)', fontsize=13)
-ax.set_title('Neural Network Training Progress', fontsize=16, fontweight='bold')
+ax.set_ylabel('Loss (MSE, normalised)', fontsize=13)
+ax.set_title('LSTM Training Progress (early stopping on validation set)', fontsize=16, fontweight='bold')
 ax.legend(fontsize=12)
 ax.grid(True, alpha=0.3)
 

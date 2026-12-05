@@ -12,12 +12,12 @@
 Millions of low-to-moderate income individuals, gig economy workers, and micro-entrepreneurs in India face severe recurring bank penalties (overdraft fees, minimum balance non-maintenance charges, and ECS/NACH bounce fees) due to cash flow volatility. 
 
 This project implements an **end-to-end, multi-agent AI Financial Wellness System** integrating:
-1. **XGBoost Classifier**: Predicts binary overdraft and penalty risk over a 7-day forward window with **97.32% Accuracy** and **0.9873 ROC-AUC**.
-2. **PyTorch LSTM Neural Forecaster**: Predicts granular daily expenditures ($y_t$) with **₹22.76 MAE** and **$R^2 = 0.9639$** (outperforming ARIMA & SMA baselines).
-3. **PPO Reinforcement Learning Agent**: Formulates optimal daily autonomous micro-savings transfer policies ($a_t \in [0, 500]$).
-4. **Deterministic Guardrail Safety Engine**: Enforces mathematical safety constraints ($(\text{Balance} - \text{Transfer} - \text{Predicted Spend}) \ge ₹500$) to guarantee **zero agent-induced penalties**.
-5. **Explainable AI (SHAP Module)**: Generates human-interpretable feature contribution breakdowns for full algorithmic transparency.
-6. **FastAPI & Real-Time Interactive Web Dashboard**: Production-ready web interface simulating different customer personas in real time.
+1. **XGBoost Classifier**: Predicts binary overdraft and penalty risk over a 7-day forward window on unseen customers and a later time period (7-day gap) with **97.91% Accuracy**, **98.10% Recall**, and **0.9905 ROC-AUC** (compared against real Random Forest and Logistic Regression baselines).
+2. **PyTorch LSTM Neural Forecaster**: Predicts granular daily expenditures ($y_t$) with **₹23.16 MAE**, **₹42.12 RMSE**, and **$R^2 = 0.9582$** on 67 held-out test days (outperforming rolling ARIMA & SMA baselines).
+3. **PPO Reinforcement Learning Agent (Stable-Baselines3)**: Formulates optimal daily autonomous micro-savings transfer policies ($a_t \in \{0, 25, 50, 100, 200, 500\}$) on a Gymnasium environment, benchmarked against tabular Q-learning and a fixed weekly rule.
+4. **Deterministic Guardrail Safety Engine**: Enforces mathematical safety constraints ($(\text{Balance} - \text{Transfer} - \text{Predicted Spend}) \ge ₹500$) under realistic forecast error to guarantee **zero agent-induced buffer breaches**.
+5. **Explainable AI (SHAP Module)**: Computes live `TreeExplainer` feature contributions for full algorithmic transparency.
+6. **FastAPI & Real-Time Interactive Web Dashboard**: Web interface running live XGBoost, PyTorch LSTM, PPO, Guardrail, and SHAP inference across customer personas.
 
 ---
 
@@ -71,16 +71,18 @@ Mtech_3rd_sem_MVP/
 ├── data/                                 # Data Storage & SQLite Database
 │   ├── financial_wellness.db             # SQLite production database
 │   ├── customer_profiles.csv             # 500 heterogeneous customer demographic profiles
-│   ├── raw_transactions.csv             # 432,000+ transactional records (12 months)
-│   └── daily_features.csv               # 182,500 engineered daily feature records
+│   ├── raw_transactions.csv             # 306,964 transactional records (12 months)
+│   └── daily_features.csv               # 182,500 engineered daily feature records (31 model features)
 │
 ├── models/                               # Serialized Trained Model Artifacts
 │   ├── xgb_overdraft_classifier.pkl      # Trained XGBoost binary classifier
+│   ├── rf_penalty_classifier.pkl         # Trained Random Forest baseline classifier
+│   ├── ppo_savings_agent.zip             # Trained Stable-Baselines3 PPO savings agent
 │   ├── scaler_classifier.pkl             # StandardScaler for classification features
 │   ├── lstm_best.pth                     # Trained PyTorch LSTM neural network weights
 │   ├── scaler_lstm_features.pkl          # Feature scaler for LSTM sequence input
 │   ├── scaler_lstm_target.pkl            # Target scaler for expenditure prediction
-│   └── all_metrics.json                  # Exhaustive JSON evaluation results
+│   └── all_metrics.json                  # Single source of truth for all evaluation metrics
 │
 ├── figures/                              # 12 Publication-Quality Charts (300 DPI)
 │   ├── fig1_risk_distribution.png        # Overdraft probability distribution across profiles
@@ -111,22 +113,35 @@ Mtech_3rd_sem_MVP/
 
 ## 📊 Key Experimental Results
 
-### 1. Overdraft & Penalty Classification (7-Day Horizon)
+All metrics below are reproduced from a single seeded run (`SEED = 42`) and stored in [`models/all_metrics.json`](models/all_metrics.json).
+
+### 1. Overdraft & Penalty Classification (7-Day Horizon, Unseen Customers & Later Period)
+Evaluated on 8,200 rows from 100 unseen customers after a 7-day temporal gap (107,600 training rows from 400 customers):
+
 | Model | Accuracy | Recall | Precision | F1-Score | ROC-AUC |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Random Forest Baseline | 95.88% | 94.20% | 76.50% | 84.43% | 0.9610 |
-| **XGBoost (Proposed)** | **97.32%** | **98.07%** | **82.11%** | **89.39%** | **0.9873** |
+| Logistic Regression Baseline | 97.70% | 98.64% | 80.26% | 88.51% | 0.9891 |
+| Random Forest Baseline | 97.87% | 98.10% | 81.81% | 89.22% | 0.9918 |
+| **XGBoost (Proposed)** | **97.91%** | **98.10%** | **82.18%** | **89.44%** | **0.9905** |
+| XGBoost (w/o balance-level features) | 97.70% | 96.07% | 81.59% | 88.24% | 0.9905 |
 
-### 2. 7-Day Expenditure Forecasting ($y_t$)
+### 2. Daily Expenditure Forecasting ($y_t$, 67 Held-Out Test Days)
 | Model | MAE (₹) | RMSE (₹) | MAPE (%) | $R^2$ Score |
 | :--- | :---: | :---: | :---: | :---: |
-| Simple Moving Average (SMA-30) | ₹168.42 | ₹245.10 | 28.4% | 0.6120 |
-| ARIMA (5,1,2) | ₹106.71 | ₹184.32 | 18.2% | 0.7815 |
-| **PyTorch LSTM (Proposed)** | **₹22.76** | **₹39.12** | **4.8%** | **0.9639** |
+| Simple Moving Average (SMA-30) | ₹99.88 | ₹209.70 | 25.37% | -0.0369 |
+| ARIMA (5,1,2) (rolling 1-step) | ₹82.46 | ₹187.42 | 21.63% | 0.1718 |
+| **PyTorch LSTM (Proposed)** | **₹23.16** | **₹42.12** | **7.17%** | **0.9582** |
 
-### 3. Micro-Savings & Guardrail Performance
-* **Penalty Reduction**: **100% reduction** in overdraft occurrences during testing (0 violations with Guardrail active vs 18.4% baseline).
-* **Average Autonomous Savings**: **₹1,450 – ₹4,800 per month** safely accumulated across profiles without liquidity stress.
+### 3. Micro-Savings Agent & Guardrail Performance (67 Held-Out Days, Realistic Forecast Error)
+| Policy | Cumulative Savings (₹) | Agent-Induced Breaches | Overdraft Days | Guardrail Vetoes |
+| :--- | :---: | :---: | :---: | :---: |
+| Rule-Based (Fixed ₹50/wk) | ₹500 | 0 | 0 | N/A |
+| Tabular Q-Learning (No Guardrail) | ₹14,725 | 17 | 21 | N/A |
+| Tabular Q-Learning + Guardrail | ₹7,650 | 0 | 1 | 14 |
+| PPO (Stable-Baselines3, No Guardrail) | ₹1,675 | 0 | 0 | N/A |
+| **PPO + Guardrail (Proposed)** | **₹1,675** | **0** | **0** | **0** |
+
+* **Key Finding**: Under realistic forecast error (agent and guardrail observe only LSTM predictions while actual spending comes from held-out data), the Guardrail Engine eliminates all agent-induced buffer breaches (17 → 0 for Q-learning via 14 timely vetoes), while PPO trained with the shortfall penalty learns a conservative zero-overdraft policy yielding 3.35× the rule-based savings.
 
 ---
 
@@ -138,7 +153,7 @@ Mtech_3rd_sem_MVP/
 
 ### Step 1: Install Dependencies
 ```bash
-pip install torch numpy pandas scikit-learn xgboost statsmodels shap matplotlib seaborn fastapi uvicorn python-pptx
+pip install torch numpy pandas scikit-learn xgboost statsmodels shap gymnasium stable-baselines3 matplotlib seaborn fastapi uvicorn python-pptx
 ```
 
 ### Step 2: Run Full Automated Pipeline
