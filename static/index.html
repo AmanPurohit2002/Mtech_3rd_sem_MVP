@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Financial Wellness Agent — Live Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: rgba(17, 24, 39, 0.85);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-primary: #3b82f6;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 18px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+        }
+
+        .logo-text h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .user-selector-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(30, 41, 59, 0.7);
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        select {
+            background: transparent;
+            color: var(--text-main);
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+        }
+
+        select option {
+            background: #1e293b;
+            color: white;
+        }
+
+        /* Main Container */
+        main {
+            padding: 28px 36px;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Top Summary Metrics Bar */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .metric-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-primary);
+        }
+
+        .metric-card.green::before { background: var(--accent-green); }
+        .metric-card.orange::before { background: var(--accent-orange); }
+        .metric-card.purple::before { background: var(--accent-purple); }
+
+        .metric-title {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 10px 0 4px 0;
+        }
+
+        .metric-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* Dashboard Grid Layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Badges */
+        .badge {
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-passed {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-vetoed {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .badge-safe {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        /* Agent Recommendation Box */
+        .agent-action-box {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            margin-top: 15px;
+        }
+
+        .agent-action-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .agent-action-text {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* SHAP Feature List */
+        .shap-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .shap-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .shap-feature {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .shap-impact {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.88rem;
+        }
+
+        th {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: auto;
+        }
+        /* Penalty Heatmap */
+        .penalty-heatmap {
+            display: flex;
+            gap: 3px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .penalty-day {
+            width: 18px;
+            height: 18px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .penalty-day:hover {
+            transform: scale(1.4);
+        }
+
+        .penalty-day.safe {
+            background: #10b981;
+        }
+
+        .penalty-day.penalized {
+            background: #ef4444;
+        }
+
+        /* Divergence Insight */
+        .divergence-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(239, 68, 68, 0.08));
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .divergence-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .divergence-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .divergence-col {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .divergence-col-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .divergence-col-label.xgb { color: #34d399; }
+        .divergence-col-label.guard { color: #f87171; }
+
+        .divergence-col p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .divergence-summary {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            padding: 10px 14px;
+            background: rgba(245, 158, 11, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .penalty-stats {
+            display: flex;
+            gap: 16px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .penalty-stat {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .penalty-stat strong {
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-group">
+            <div class="logo-icon">🤖</div>
+            <div class="logo-text">
+                <h1>Financial Wellness Agent</h1>
+                <p>AI Proactive Penalty Prevention & Cash Flow Optimization — IIIT Dharwad</p>
+            </div>
+        </div>
+
+        <div class="user-selector-container">
+            <span>👤 Select Persona:</span>
+            <select id="customerSelect" onchange="loadCustomerData()">
+                <option value="CUST_0408">CUST_0408 (Daily Wage Worker — Negative Balance / Vetoed)</option>
+                <option value="CUST_0005">CUST_0005 (Gig Economy Worker — Low Balance / Vetoed)</option>
+                <option value="CUST_0001">CUST_0001 (Gig Economy Worker — Moderate Balance / Passed)</option>
+                <option value="CUST_0002">CUST_0002 (Salaried Employee — High Balance / Passed)</option>
+                <option value="CUST_0045">CUST_0045 (Small Business Owner — High Cash Flow / Passed)</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- Main Body -->
+    <main>
+        <!-- Top Metrics Row -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-title">Current Checking Balance</div>
+                <div class="metric-value" id="valBalance">₹0.00</div>
+                <div class="metric-sub" id="valProfile">Profile: Daily Wage</div>
+            </div>
+
+            <div class="metric-card green">
+                <div class="metric-title">PyTorch LSTM 7-Day Forecast</div>
+                <div class="metric-value" id="valForecast">₹0.00</div>
+                <div class="metric-sub">Predicted Total Expenditure</div>
+            </div>
+
+            <div class="metric-card orange">
+                <div class="metric-title">XGBoost Penalty Prediction</div>
+                <div class="metric-value" id="valRiskScore">0.0%</div>
+                <div class="metric-sub" id="valRiskLevel">Target: penalty_flag</div>
+            </div>
+
+            <div class="metric-card purple">
+                <div class="metric-title">Guardrail Safety Engine</div>
+                <div class="metric-value" id="valGuardrailStatus">PASSED</div>
+                <div class="metric-sub" id="valTransfer">Proposed Transfer: ₹0</div>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid: Forecast Chart + Agent Intelligence -->
+        <div class="dashboard-grid">
+            <!-- Left: PyTorch LSTM Expenditure Forecast Chart -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span>📈 PyTorch LSTM 7-Day Expenditure Forecast (y_t)</span>
+                    </div>
+                    <span class="badge badge-safe">RMSE ₹39.12 | R² 0.964</span>
+                </div>
+                <div style="height: 320px; position: relative;">
+                    <canvas id="forecastChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Right: Agent Recommendation & Guardrail Veto Box -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span>🤖 PPO Agent & Guardrail Action</span>
+                    </div>
+                    <span id="guardrailBadge" class="badge badge-passed">GUARDRAIL SAFE</span>
+                </div>
+
+                <div class="agent-action-box">
+                    <div class="agent-action-title">COMMUNICATION & ACTION DECISION</div>
+                    <div class="agent-action-text" id="actionText">
+                        Loading intelligence assessment...
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <div class="agent-action-title">SHAP FEATURE EXPLANATION (XAI MODULE)</div>
+                    <div class="shap-list" id="shapList">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Penalty History Heatmap -->
+                <div style="margin-top: 20px;">
+                    <div class="agent-action-title">📋 PENALTY HISTORY (XGBoost Training Target: <code>penalty_flag</code>)</div>
+                    <div class="penalty-stats" id="penaltyStats"></div>
+                    <div class="penalty-heatmap" id="penaltyHeatmap"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Divergence Insight Panel (shown only when XGBoost and Guardrail disagree) -->
+        <div class="card" id="divergencePanel" style="display: none;">
+            <div class="divergence-title" id="divergenceTitle">⚡ Intelligence Divergence Detected</div>
+            <div class="divergence-row">
+                <div class="divergence-col">
+                    <div class="divergence-col-label xgb">✅ XGBoost Classifier</div>
+                    <p id="divergenceXgb"></p>
+                </div>
+                <div class="divergence-col">
+                    <div class="divergence-col-label guard">🛡️ Guardrail Engine</div>
+                    <p id="divergenceGuard"></p>
+                </div>
+            </div>
+            <div class="divergence-summary" id="divergenceSummary"></div>
+        </div>
+        </div>
+
+        <!-- Balance Trajectory Chart -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>📊 30-Day Historical Balance Trajectory (B<sub>t</sub>)</span>
+                </div>
+                <span class="badge badge-safe" id="trendBadge">Trend: —</span>
+            </div>
+            <div style="height: 300px; position: relative;">
+                <canvas id="balanceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Recent Transactions Table -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>💳 Recent Open Banking Transactions Log</span>
+                </div>
+                <span class="badge badge-safe">Real-time Stream</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Type</th>
+                        <th>Payment Mode</th>
+                        <th>Category</th>
+                        <th>Amount (₹)</th>
+                    </tr>
+                </thead>
+                <tbody id="txnTableBody">
+                    <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Loading transaction stream...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        AI-Powered Financial Wellness Agent for Penalty Charge Prevention & Cash Flow Optimization<br>
+        M.Tech Project (Phase III Evaluation) — Aman Purohit (24MDA007) | Guide: Dr. Sunil Saumya | IIIT Dharwad
+    </footer>
+
+    <!-- Script -->
+    <script>
+        let forecastChart = null;
+        let balanceChart = null;
+
+        async function loadCustomerData() {
+            const customerId = document.getElementById('customerSelect').value;
+            
+            try {
+                // 1. Fetch Customer Detail
+                const resCust = await fetch(`/api/customer/${customerId}`);
+                const custData = await resCust.json();
+                
+                document.getElementById('valBalance').innerText = `₹${custData.latest_record.eod_balance.toLocaleString()}`;
+                document.getElementById('valProfile').innerText = `Profile: ${custData.profile.profile_type.replace('_', ' ')}`;
+
+                // Render Balance Trajectory Chart
+                if (custData.balance_history && custData.balance_history.length > 0) {
+                    renderBalanceChart(custData.balance_history);
+                }
+                
+                // 2. Fetch Intelligence Assessment
+                const resAssess = await fetch(`/api/assess/${customerId}`, { method: 'POST' });
+                const assess = await resAssess.json();
+                
+                document.getElementById('valForecast').innerText = `₹${assess.total_predicted_expenses.toLocaleString()}`;
+                document.getElementById('valRiskScore').innerText = `${assess.overdraft_risk_probability}%`;
+                document.getElementById('valRiskLevel').innerText = `Level: ${assess.risk_level}`;
+                
+                // Guardrail status UI update
+                const gBadge = document.getElementById('guardrailBadge');
+                const gStatus = document.getElementById('valGuardrailStatus');
+                gStatus.innerText = assess.guardrail_status;
+                document.getElementById('valTransfer').innerText = `Transfer: ₹${assess.final_transfer}`;
+
+                if (assess.guardrail_status === 'VETOED') {
+                    gBadge.className = 'badge badge-vetoed';
+                    gBadge.innerText = '🛡️ VETOED BY GUARDRAIL';
+                } else {
+                    gBadge.className = 'badge badge-passed';
+                    gBadge.innerText = '🛡️ GUARDRAIL PASSED';
+                }
+
+                document.getElementById('actionText').innerText = assess.action_recommendation;
+
+                // SHAP list
+                const shapContainer = document.getElementById('shapList');
+                shapContainer.innerHTML = assess.shap_top_features.map(f => `
+                    <div class="shap-item">
+                        <div>
+                            <div class="shap-feature">${f.feature} (${f.value})</div>
+                            <div class="shap-impact">${f.impact}</div>
+                        </div>
+                        <span style="font-weight:700; color:#60a5fa;">SHAP</span>
+                    </div>
+                `).join('');
+
+                // Render Forecast Chart
+                renderChart(assess.lstm_forecast_7d);
+
+                // Penalty History Heatmap
+                if (assess.penalty_history) {
+                    const ph = assess.penalty_history;
+                    document.getElementById('penaltyStats').innerHTML = `
+                        <div class="penalty-stat">Last <strong>${ph.total_days}</strong> days</div>
+                        <div class="penalty-stat">Penalties: <strong style="color:#f87171">${ph.penalty_days}</strong></div>
+                        <div class="penalty-stat">No penalty: <strong style="color:#34d399">${ph.no_penalty_days}</strong></div>
+                        <div class="penalty-stat">Current streak: <strong style="color:#34d399">${ph.no_penalty_streak} days</strong> without penalty</div>
+                    `;
+                    document.getElementById('penaltyHeatmap').innerHTML = ph.daily_flags.map(d =>
+                        `<div class="penalty-day ${d.flag === 1 ? 'penalized' : 'safe'}" title="${d.date}: ${d.flag === 1 ? 'PENALTY' : 'No penalty'}"></div>`
+                    ).join('');
+                }
+
+                // Divergence Insight
+                const divPanel = document.getElementById('divergencePanel');
+                if (assess.divergence_insight) {
+                    const di = assess.divergence_insight;
+                    divPanel.style.display = 'block';
+                    document.getElementById('divergenceTitle').innerHTML = `⚡ ${di.title}`;
+                    document.getElementById('divergenceXgb').innerText = di.xgb_explanation;
+                    document.getElementById('divergenceGuard').innerText = di.guardrail_explanation;
+                    document.getElementById('divergenceSummary').innerText = di.summary;
+                } else {
+                    divPanel.style.display = 'none';
+                }
+
+                // 3. Fetch Transactions
+                const resTxns = await fetch(`/api/transactions/${customerId}?limit=8`);
+                const txns = await resTxns.json();
+                
+                const txnBody = document.getElementById('txnTableBody');
+                txnBody.innerHTML = txns.map(t => `
+                    <tr>
+                        <td>${t.date || t.timestamp}</td>
+                        <td><span style="color:${t.type === 'penalty' ? '#f87171' : t.type === 'debit' ? '#fbbf24' : '#34d399'}; font-weight:600;">${t.type.toUpperCase()}</span></td>
+                        <td>${t.mode}</td>
+                        <td>${t.category}</td>
+                        <td><strong>₹${t.amount.toFixed(2)}</strong></td>
+                    </tr>
+                `).join('');
+
+            } catch (err) {
+                console.error("API Error:", err);
+            }
+        }
+
+        function renderChart(forecastValues) {
+            const ctx = document.getElementById('forecastChart').getContext('2d');
+            const labels = ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'];
+
+            if (forecastChart) forecastChart.destroy();
+
+            forecastChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'PyTorch LSTM Predicted Daily Expense (₹)',
+                            data: forecastValues,
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.15)',
+                            fill: true,
+                            tension: 0.4,
+                            borderWidth: 3,
+                            pointRadius: 5,
+                            pointBackgroundColor: '#60a5fa'
+                        },
+                        {
+                            label: 'Minimum Safety Buffer Threshold (₹500)',
+                            data: [500, 500, 500, 500, 500, 500, 500],
+                            borderColor: '#ef4444',
+                            borderDash: [6, 6],
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#9ca3af', font: { family: 'Inter', size: 12 } }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: '#9ca3af' }
+                        },
+                        y: {
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: '#9ca3af' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderBalanceChart(history) {
+            const ctx = document.getElementById('balanceChart').getContext('2d');
+            const labels = history.map(h => h.date.slice(5)); // MM-DD
+            const balances = history.map(h => h.eod_balance);
+
+            // Compute trend direction
+            const firstHalf = balances.slice(0, Math.floor(balances.length / 2));
+            const secondHalf = balances.slice(Math.floor(balances.length / 2));
+            const avgFirst = firstHalf.reduce((a, b) => a + b, 0) / firstHalf.length;
+            const avgSecond = secondHalf.reduce((a, b) => a + b, 0) / secondHalf.length;
+            const trendBadge = document.getElementById('trendBadge');
+            if (avgSecond > avgFirst) {
+                trendBadge.innerText = '📈 Trend: Improving';
+                trendBadge.className = 'badge badge-passed';
+            } else {
+                trendBadge.innerText = '📉 Trend: Declining';
+                trendBadge.className = 'badge badge-vetoed';
+            }
+
+            // Determine fill color based on balance values
+            const hasNegative = balances.some(b => b < 0);
+            const lineColor = hasNegative ? '#f59e0b' : '#10b981';
+            const fillColor = hasNegative ? 'rgba(245, 158, 11, 0.12)' : 'rgba(16, 185, 129, 0.12)';
+
+            if (balanceChart) balanceChart.destroy();
+
+            balanceChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'End-of-Day Balance (₹)',
+                            data: balances,
+                            borderColor: lineColor,
+                            backgroundColor: fillColor,
+                            fill: true,
+                            tension: 0.35,
+                            borderWidth: 2.5,
+                            pointRadius: 3,
+                            pointBackgroundColor: lineColor,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: 'Minimum Safety Buffer (₹500)',
+                            data: Array(balances.length).fill(500),
+                            borderColor: '#ef4444',
+                            borderDash: [6, 6],
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0
+                        },
+                        {
+                            label: 'Zero Line',
+                            data: Array(balances.length).fill(0),
+                            borderColor: 'rgba(255,255,255,0.2)',
+                            borderDash: [3, 3],
+                            borderWidth: 1,
+                            fill: false,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#9ca3af', font: { family: 'Inter', size: 12 } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) {
+                                    return `${ctx.dataset.label}: ₹${ctx.parsed.y.toLocaleString()}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#9ca3af', maxRotation: 45 }
+                        },
+                        y: {
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: {
+                                color: '#9ca3af',
+                                callback: function(value) { return '₹' + value.toLocaleString(); }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initial Load
+        window.onload = loadCustomerData;
+    </script>
+</body>
+</html>

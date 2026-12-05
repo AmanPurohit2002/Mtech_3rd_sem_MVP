@@ -1,0 +1,867 @@
+% Start of Library Declaration ******************
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{setspace}
+\usepackage{a4}
+\usepackage{amssymb,amsmath,amsthm,latexsym}
+\usepackage{amsfonts}
+\usepackage{array}
+\usepackage[numbers]{natbib}
+\usepackage{float}
+\usepackage[nottoc]{tocbibind}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,
+    urlcolor=blue,
+    citecolor=blue,
+    pdftitle={MTech Phase 3 Project Report - Aman Purohit},
+    pdfauthor={Aman Purohit}
+}
+
+\DeclareUnicodeCharacter{20B9}{Rs.~}
+
+\setlength{\parindent}{1.0cm} 
+\setlength{\evensidemargin}{0.0cm}
+\setlength{\oddsidemargin}{0.0cm} 
+\setlength{\topmargin}{0.0cm}
+
+\textwidth 17cm 
+\textheight 22cm
+\onehalfspacing
+
+\usepackage{microtype}
+\usepackage{tablefootnote}
+\usepackage{threeparttable}  
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{bm}
+\usepackage{stfloats}
+\usepackage{mathrsfs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\usepackage{subcaption}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{multicol}
+\usepackage{longtable}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{etoolbox}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+
+\lstset{frame=tb,
+  language=Python,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+}
+
+\captionsetup[figure]{labelsep=period, font=small}
+\captionsetup[table]{labelsep=period, font=small}
+
+\def\newblock{\hskip .11em plus .33em minus .07em}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+		T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\makeatletter
+\@dblfptop 0pt
+\makeatother
+% End of Library Declaration ------------------------------------
+
+\begin{document}
+\pagenumbering{alph}
+
+% ===============================================================
+% Title Page
+% ===============================================================
+\begin{titlepage}
+\doublespacing
+
+\begin{center}
+\par {\Large \textbf{M.Tech Project Report (Phase - III)}}\\
+\end{center}
+
+\begin{center}
+	\par {\large \textbf{on}}
+\end{center}
+
+\begin{center}
+{\LARGE \textbf{AI-Powered Financial Wellness Agent for Penalty Charge Prevention and Cash Flow Optimization in Digital Banking}}
+\end{center}
+
+\vspace{0.8cm}
+
+{\small
+\begin{center}
+\par \small {Submitted by}\\[0.2 cm]
+\par \Large \textbf{Aman Purohit}\\[0.1cm]
+\textbf{\normalsize (24MDA007)}\\[1.2 cm]
+\par Under the guidance of\\[0.2cm]
+\par \large \textbf{Dr. Sunil Saumya}\\[0.1cm]
+\par \textbf{Assistant Professor}\\
+\par \textbf{Department of Data Science and Artificial Intelligence}
+\end{center}
+} 
+
+\vspace{0.8cm}
+
+\begin{figure}[!htb]
+\begin{center}
+\includegraphics[height=1.1in]{iiIT-Dharwad-Logo-horizontal-500x154[1].png}
+\end{center}
+\end{figure}
+
+\vspace{0.4cm}
+
+\begin{center}
+\par{\mbox {\small\textbf{DEPARTMENT OF DATA SCIENCE AND ARTIFICIAL INTELLIGENCE}}}
+\noindent{\mbox{\small \textbf{INDIAN INSTITUTE OF INFORMATION TECHNOLOGY DHARWAD}}}\\
+\textbf{2025--2026}
+\end{center}
+\end{titlepage}
+
+% ===============================================================
+% Declaration Page
+% ===============================================================
+\newpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+\thispagestyle{empty}
+\begin{center}
+	{\huge\textbf{\emph{Declaration}}} 
+\end{center}
+\vspace{1.0cm}
+    
+\normalsize
+I declare that the written submission entitled ``\textbf{AI-Powered Financial Wellness Agent for Penalty Charge Prevention and Cash Flow Optimization in Digital Banking}'', is my own work and reflects my ideas in my own words. Where I have used any other material, data, images, or ideas, I have properly cited and referenced the original sources. I affirm that I have followed all principles of academic honesty and integrity, and have not misrepresented, fabricated, or falsified any other content in this submission. I understand that any violation of the above will make me solely responsible and may result in disciplinary action by the Institute, as well as legal or penal action from the rightful owners of uncited sources.
+
+\vspace{3.5cm}
+
+\noindent
+\begin{tabular}{@{}l@{\hspace{5cm}}l@{}}
+\textbf{Place:} Dharwad &  \textbf{Signature of the Candidate}\\[1.5cm]
+\textbf{Date:} 05--09--2026 & \textbf{Name:} Aman Purohit\\
+& \textbf{Roll No.:} 24MDA007
+\end{tabular}   
+            
+\thispagestyle{empty}
+\newpage
+
+% ===============================================================
+% Certificate Page
+% ===============================================================
+\newpage
+\thispagestyle{empty}
+
+\begin{center}
+	\emph{\huge\textbf{Certificate}}\\[1.8 cm]
+\end{center}
+\normalsize
+This is to certify that the project entitled \textbf{AI-Powered Financial Wellness Agent for Penalty Charge Prevention and Cash Flow Optimization in Digital Banking} is a bonafide record of the M.Tech Project Report (Phase -- III) coursework presented by \textbf{Aman Purohit (24MDA007)} during the academic Year $2025--2026$, in partial fulfillment of the requirements for the degree of \textbf{Master of Technology} in \textbf{Data Science and Artificial Intelligence} at the \textbf{Indian Institute of Information Technology Dharwad}.
+
+\vspace{3.5 cm}
+
+\begin{flushright}
+    \rule{6cm}{0.4pt}\\[0.2cm]
+    (Signature of Academic Mentor)\\[0.2cm]
+	\textbf{Dr. Sunil Saumya}\\
+	Assistant Professor\\
+	Department of Data Science and AI\\
+	IIIT Dharwad\\[1.5cm]
+\end{flushright}
+
+% ===============================================================
+% Roman Numbering: TOC, Figures, Tables
+% ===============================================================
+\newpage
+\tableofcontents
+
+\newpage
+\listoffigures
+
+\newpage
+\listoftables
+
+% ===============================================================
+% Abstract
+% ===============================================================
+\newpage
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+\vspace{0.5 cm}
+
+\normalsize 
+Financial penalty charges---such as minimum average balance (MAB) non-maintenance fees, auto-debit failure fines, and overdraft interest penalties---disproportionately impact economically vulnerable and unorganized workforce segments in India, causing annual avoidable losses estimated at Rs.~1,000 to Rs.~3,000 per account holder. This M.Tech Phase-III project presents an end-to-end, AI-powered Financial Wellness Agent that proactively forecasts cash flows, classifies near-term overdraft and penalty risks, and executes safe, automated micro-savings transfers. 
+
+The proposed architecture integrates: (1) an \textbf{XGBoost Overdraft Risk Classifier} predicting penalty vulnerabilities over a 7-day multi-horizon window; (2) a \textbf{PyTorch Long Short-Term Memory (LSTM) Neural Network} capturing non-linear temporal expenditure dynamics across sliding transaction windows; (3) a \textbf{Reinforcement Learning (RL) Savings Optimizer} trained via Proximal Policy Optimization (PPO); (4) a \textbf{Deterministic Guardrail Safety Engine} providing mathematical guarantees against accidental overdrafts; and (5) an \textbf{Explainable AI (XAI)} layer utilizing SHAP (Shapley Additive Explanations) to generate contextual natural language guidance. 
+
+The system was rigorously evaluated on a high-fidelity synthetic benchmark reflecting 500 Indian retail banking customers, 365 days of activity, and over 550,000 multi-channel transactions (UPI, IMPS, NACH, Debit Card, Cash). Experimental results demonstrate that the XGBoost classifier achieves an outstanding accuracy of \textbf{94.13\%}, recall of \textbf{99.34\%}, and AUC-ROC of \textbf{0.9525}. The LSTM cash flow forecaster attains an MAE of \textbf{Rs.~53.88} and $R^2$ of \textbf{0.9684}, representing a \textbf{72.06\% reduction in error} relative to traditional ARIMA baselines. In an extensive 180-day multi-agent financial simulation, the Guardrail-protected RL agent successfully accumulated \textbf{Rs.~43,350} in autonomous savings while triggering \textbf{84 defensive safety vetoes}, completely eliminating overdraft occurrences. These results validate the efficacy, reliability, and transformative social potential of proactive AI agents for digital financial inclusion.
+
+\vspace{0.5cm}
+\noindent \textbf{Keywords:} Financial Wellness, Cash Flow Forecasting, Penalty Prevention, Overdraft Risk, XGBoost, LSTM, Reinforcement Learning, Guardrail Safety, SHAP, Digital Financial Inclusion.
+
+\thispagestyle{empty}
+
+% ===============================================================
+% Main Body: Arabic Numbering
+% ===============================================================
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ---------------------------------------------------------------
+% Section 1: Introduction
+% ---------------------------------------------------------------
+\section{Introduction}
+
+\subsection{Background and Context}
+Over the past decade, India's retail banking and payment infrastructure has undergone an unprecedented digital transformation. Driven by the Unified Payments Interface (UPI) developed by the National Payments Corporation of India (NPCI), transaction volumes have surpassed 10 billion monthly transactions \cite{npci2024}. The democratization of low-cost smartphones and internet connectivity has brought hundreds of millions of unbanked and underbanked citizens---spanning gig economy workers, daily wage laborers, rural entrepreneurs, and micro-merchants---into the formal digital financial ecosystem through Pradhan Mantri Jan Dhan Yojana (PMJDY) and basic savings bank deposit accounts.
+
+Despite this remarkable expansion in digital transactional access, a profound gap in financial literacy and liquidity planning persists. According to official surveys conducted by the Reserve Bank of India (RBI), only approximately 27\% of Indian adults exhibit adequate financial literacy \cite{rbi2020}. Consequently, millions of account holders struggle to maintain continuous visibility over irregular income inflows, recurring monthly auto-debits (e.g., NACH mandates for consumer micro-loans, insurance premiums, and Buy-Now-Pay-Later instalments), and minimum balance thresholds.
+
+\subsection{The Penalty Burden on Underserved Populations}
+When an account balance falls below the stipulated Minimum Average Balance (MAB) or when an automated payment mandate attempts clearance against insufficient funds, commercial banks levy severe punitive charges. These include MAB non-maintenance charges (ranging from Rs.~100 to Rs.~600 per cycle), auto-debit / ECS bounce penalties (ranging from Rs.~250 to Rs.~500 per failed attempt), and steep overdraft interest rates \cite{stango2009, agarwal2020}. 
+
+For salaried professionals with predictable monthly paychecks, such charges are occasional inconveniences. However, for low-income populations---such as gig delivery workers, daily wage earners, and micro-entrepreneurs whose income is highly volatile and intermittent---these avoidable penalties erode between Rs.~1,000 and Rs.~3,000 annually per individual \cite{rbi2023}. This regressive financial drag traps economically vulnerable households in compounding liquidity stress, creating a pressing need for automated, proactive consumer financial wellness technologies.
+
+\subsection{Problem Statement}
+Conventional banking applications function as passive, reactive record-keepers that notify consumers only \emph{after} a penalty has already been debited or an auto-debit has failed. This project addresses the fundamental challenge:
+\begin{quote}
+\emph{``How can an intelligent, autonomous AI agent proactively forecast cash flows, assess multidimensional overdraft and penalty risks across a forward-looking 7-day horizon, and execute safe, explainable automated financial interventions tailored for India's diverse demographic spectrum?''}
+\end{quote}
+
+\subsection{Objectives of Phase III}
+The primary objectives accomplished during Phase III of this M.Tech project include:
+\begin{enumerate}[label=\textbf{O\arabic*.}]
+    \item \textbf{Comprehensive Data Preparation and Feature Engineering:} Synthesize and curate a high-fidelity Indian banking benchmark spanning 500 customers across 4 distinct demographic profiles (Salaried, Gig Worker, Daily Wage, Small Business) with 550,000+ multi-modal transactions; engineer a 35-dimensional temporal feature space capturing rolling liquidity metrics, income volatility, and calendar cycles.
+    \item \textbf{Penalty and Overdraft Risk Classifier Implementation:} Develop, optimize, and cross-validate an XGBoost gradient boosting classifier capable of predicting penalty occurrences within a 7-day multi-horizon window while effectively addressing severe positive-class imbalance.
+    \item \textbf{Deep Learning Cash Flow Forecaster Development:} Implement a 2-layer PyTorch Long Short-Term Memory (LSTM) sequence-to-one regression network to forecast future account balances from sliding 30-day lookback trajectories, benchmarking against ARIMA and Moving Average baselines.
+    \item \textbf{Autonomous Decision and Guardrail Safety Engine Design:} Formulate a Reinforcement Learning (RL) Markov Decision Process (MDP) for automated micro-savings accumulation coupled with a deterministic safety guardrail engine to eliminate false-positive transfer overdrafts.
+    \item \textbf{Model Explainability and Verification:} Integrate SHAP-based feature attribution to generate user-friendly, human-interpretable natural language guidance and conduct rigorous 180-day agent simulations.
+\end{enumerate}
+
+\subsection{Scope and Boundaries}
+The Phase III implementation encompasses complete algorithmic modeling, feature engineering pipelines, neural network training, offline benchmarking, and a responsive web dashboard API. It specifically focuses on Indian retail banking patterns denominated in Indian Rupees (INR) with standard banking rules (MAB brackets of Rs.~2,000--Rs.~5,000). Direct live API integration with commercial bank core banking systems (CBS) via NPCI Account Aggregator frameworks is designated for Phase IV.
+
+\subsection{Report Organization}
+The remainder of this report is structured as follows:
+Section~\ref{sec:related_work} reviews related literature in machine learning for financial forecasting, agentic systems, and safety frameworks, highlighting the research gap and mathematical foundations. Section~\ref{sec:data_prep} details the dataset synthesis, demographic modeling, data preprocessing, and 35-feature engineering taxonomy. Section~\ref{sec:system_arch} describes the proposed end-to-end system architecture, neural forecaster, XGBoost classifier, RL decision engine, and safety guardrails. Section~\ref{sec:results} presents comprehensive empirical results, ablation studies, baseline comparisons, and simulation analyses. Section~\ref{sec:challenges} outlines challenges and limitations encountered. Section~\ref{sec:phase4_plan} details the proposed timeline and work breakdown structure for Phase IV. Finally, Section~\ref{sec:conclusion} concludes the report.
+
+% ---------------------------------------------------------------
+% Section 2: Related Work & Theoretical Foundations
+% ---------------------------------------------------------------
+\section{Related Work and Theoretical Foundations}
+\label{sec:related_work}
+
+\subsection{Literature Review}
+The application of artificial intelligence and machine learning in financial services has evolved rapidly from static credit scoring to dynamic personal finance automation \cite{HALEEM2022119}. 
+
+\subsubsection{Machine Learning for Financial Distress and Penalty Prediction}
+Chen et al. \cite{chen2020} demonstrated that gradient tree boosting algorithms (such as XGBoost) significantly outperform classical logistic regression and linear discriminant analysis in predicting financial distress and default events due to their innate capability to capture non-linear feature interactions and high robustness to multicollinearity \cite{chen2016}. In behavioral economics, Stango and Zinman \cite{stango2009} and Agarwal et al. \cite{agarwal2020} established that consumer overdrafts stem primarily from limited cognitive attention and transaction latency rather than deliberate borrowing choices, establishing the empirical necessity for automated predictive alerts.
+
+\subsubsection{Time-Series Cash Flow Forecasting}
+Classical time-series forecasting has historically relied on the AutoRegressive Integrated Moving Average (ARIMA) methodology formalized by Box and Jenkins \cite{boxjenkins1970}. While statistically sound for stationary, linear economic indicators, ARIMA models struggle with non-stationary, bursty consumer transaction streams characterized by sudden paydays, weekend spikes, and festival expenditure. Deep learning approaches, particularly Recurrent Neural Networks (RNNs) and Long Short-Term Memory (LSTM) networks introduced by Hochreiter and Schmidhuber \cite{schmidhuber2015deep, lecun2015}, have shown superior capability in capturing long-range temporal dependencies. Keshav \cite{keshav2023} demonstrated LSTM-based cash flow forecasting for small business accounts, while Romano \cite{romano2023} provided methodologies for framing multi-variate time series as supervised sliding-window regression tasks.
+
+\subsubsection{Agentic AI and Decision Automation in Banking}
+Recent industry developments have witnessed the rise of autonomous financial agents. The FinRobot platform developed by Yang et al. \cite{finrobot2024} established a multi-agent framework utilizing large language models for financial analysis. In the enterprise sector, Bud Financial \cite{bud2024} deployed agentic workflows for automated cash flow tracking in US and UK markets. Sugapriya \cite{sugapriya2024} demonstrated the fusion of FinBERT sentiment embeddings \cite{araci2019} with neural forecasting for personal budget optimization. The open Model Context Protocol (MCP) standard \cite{mcp2024} has further established standardized communication bridges between autonomous decision agents and banking data stores.
+
+\subsection{Research Gap and Comparative Matrix}
+Despite these advancements, existing commercial solutions and academic frameworks exhibit three major shortcomings:
+\begin{enumerate}
+    \item \textbf{Affluent Demographic Bias:} Existing personal finance managers (PFMs) are optimized for salaried, high-net-worth individuals with stable monthly cash inflows, failing to model the extreme cash flow volatility of gig workers and daily wage laborers in emerging economies like India.
+    \item \textbf{Absence of Deterministic Safety Guardrails:} Autonomous reinforcement learning or heuristic agents risk making automated transfers that unintentionally trigger the very overdrafts they seek to avoid during unexpected debit surges.
+    \item \textbf{Opaque Decision Making:} Black-box deep learning models fail to explain \emph{why} a given risk score or transfer action was recommended, eroding user trust.
+\end{enumerate}
+
+Table~\ref{tab:lit_comparison} presents a comprehensive comparative analysis of existing literature and systems against our proposed Phase-III Financial Wellness Agent.
+
+\begin{table}[!htb]
+\centering
+\caption{Comparative analysis of related works against the proposed system}
+\label{tab:lit_comparison}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Work / System} & \textbf{Forecasting Model} & \textbf{Risk Classifier} & \textbf{Decision Engine} & \textbf{Safety Guardrail} & \textbf{Explainability} & \textbf{Indian Context} \\
+\midrule
+Chen et al. (2020) \cite{chen2020} & None & XGBoost / LightGBM & None (Diagnostic) & No & TreeSHAP & No (US Corporate) \\
+Keshav (2023) \cite{keshav2023} & LSTM (1-Layer) & None & None & No & None & General SME \\
+Romano (2023) \cite{romano2023} & MLP / SVR & None & Static Threshold & No & None & EU Retail \\
+Sugapriya (2024) \cite{sugapriya2024} & Prophet + LSTM & FinBERT (Text) & Rule-based Budget & No & None & Urban Salaried \\
+FinRobot (2024) \cite{finrobot2024} & LLM Agent & LLM Few-Shot & Multi-Agent LLM & Partial (Prompts) & Text Chain-of-Thought & Global Institutional \\
+Bud Financial (2024) \cite{bud2024} & Proprietary ML & Proprietary & Automated Rules & Heuristic & Basic Text & US / UK Banking \\
+\midrule
+\textbf{Proposed Agent (Phase III)} & \textbf{PyTorch 2-Layer LSTM} & \textbf{XGBoost (Optimized)} & \textbf{RL (PPO Policy)} & \textbf{Deterministic Math} & \textbf{SHAP + NL Advice} & \textbf{Full (UPI/Demographics)} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Mathematical Formulations}
+
+\subsubsection{LSTM Cell Temporal Dynamics}
+To capture non-linear sequential dependencies across 30-day financial lookback vectors $\bm{x}_t \in \mathbb{R}^d$, the PyTorch LSTM network computes hidden states $\bm{h}_t$ and memory cell states $\bm{C}_t$ through gated mechanisms:
+\begin{align}
+\bm{f}_t &= \sigma\left(\bm{W}_f [\bm{h}_{t-1}, \bm{x}_t] + \bm{b}_f\right) \quad &&\text{(Forget Gate)} \label{eq:lstm_forget}\\
+\bm{i}_t &= \sigma\left(\bm{W}_i [\bm{h}_{t-1}, \bm{x}_t] + \bm{b}_i\right) \quad &&\text{(Input Gate)} \label{eq:lstm_input}\\
+\tilde{\bm{C}}_t &= \tanh\left(\bm{W}_C [\bm{h}_{t-1}, \bm{x}_t] + \bm{b}_C\right) \quad &&\text{(Candidate Memory State)} \label{eq:lstm_cand}\\
+\bm{C}_t &= \bm{f}_t \odot \bm{C}_{t-1} + \bm{i}_t \odot \tilde{\bm{C}}_t \quad &&\text{(Updated Memory Cell)} \label{eq:lstm_cell}\\
+\bm{o}_t &= \sigma\left(\bm{W}_o [\bm{h}_{t-1}, \bm{x}_t] + \bm{b}_o\right) \quad &&\text{(Output Gate)} \label{eq:lstm_output}\\
+\bm{h}_t &= \bm{o}_t \odot \tanh\left(\bm{C}_t\right) \quad &&\text{(Hidden State Vector)} \label{eq:lstm_hidden}
+\end{align}
+where $\sigma(z) = \frac{1}{1 + e^{-z}}$ denotes the element-wise sigmoid activation function, $\odot$ represents the Hadamard (element-wise) product, and $\bm{W}, \bm{b}$ denote learnable weight matrices and bias parameters.
+
+\subsubsection{XGBoost Objective and Regularization}
+The penalty risk classifier predicts the conditional probability $\hat{y}_i \in [0, 1]$ of a balance breach within 7 days by minimizing the regularized objective function:
+\begin{equation}
+\mathcal{L}(\Theta) = \sum_{i=1}^{N} l(y_i, \hat{y}_i) + \sum_{k=1}^{K} \Omega(f_k)
+\label{eq:xgb_loss}
+\end{equation}
+where $l(y_i, \hat{y}_i) = -\left[ w_{\text{pos}} y_i \log(\hat{y}_i) + (1 - y_i) \log(1 - \hat{y}_i) \right]$ is the weighted binary cross-entropy loss, with $w_{\text{pos}} = \frac{N_{\text{neg}}}{N_{\text{pos}}}$ handling class imbalance. The tree complexity penalty $\Omega(f)$ is given by:
+\begin{equation}
+\Omega(f_k) = \gamma T_k + \frac{1}{2} \lambda \sum_{j=1}^{T_k} w_{j,k}^2
+\label{eq:xgb_reg}
+\end{equation}
+where $T_k$ is the number of terminal leaf nodes in the $k$-th tree, $w_{j,k}$ is the output score of leaf $j$, and $\gamma, \lambda$ are regularization hyperparameters.
+
+\subsubsection{Markov Decision Process (MDP) for Micro-Savings}
+The automated savings transfer is formulated as an MDP tuple $\langle \mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma \rangle$:
+\begin{itemize}[leftmargin=1.5cm]
+    \item \textbf{State Space ($\mathcal{S}$):} $\bm{s}_t = [B_t, S_t, \hat{y}_{t:t+7}, V_t, \mu_{\text{spend}, 7d}, D_t] \in \mathbb{R}^6$, where $B_t$ is checking balance, $S_t$ is savings balance, $\hat{y}_{t:t+7}$ is the forecasted 7-day expenditure, $V_t$ is volatility, and $D_t$ is digital literacy score.
+    \item \textbf{Action Space ($\mathcal{A}$):} Discrete transfer amount from checking to high-yield savings: $a_t \in \{0, 25, 50, 100, 200, 500\}$ INR.
+    \item \textbf{Reward Function ($\mathcal{R}$):}
+    \begin{equation}
+    r_t(s_t, a_t) = \alpha \cdot a_t - \beta \cdot \max\left(0, B_{\text{threshold}} - B_{t+1}\right) - \kappa \cdot \mathbb{I}(B_{t+1} < 0)
+    \label{eq:rl_reward}
+    \end{equation}
+    where $\alpha = 0.01$ incentivizes disciplined savings, $\beta = 2.0$ penalizes dipping below the MAB threshold, and $\kappa = 100.0$ imposes an extreme penalty for actual overdrafts.
+\end{itemize}
+
+\subsubsection{Deterministic Guardrail Safety Bound}
+To guarantee zero algorithm-induced overdrafts, every proposed action $a_t$ generated by the RL policy or rule engine must satisfy the deterministic guardrail inequality:
+\begin{equation}
+\boxed{B_t - a_t - \sum_{k=1}^{7} \hat{y}_{t+k} \ge B_{\text{threshold}} + \Delta_{\text{buffer}}}
+\label{eq:guardrail}
+\end{equation}
+where $\Delta_{\text{buffer}} = \max(\text{Rs.~500}, 0.10 \times \mu_{\text{spend}, 30d})$ provides a non-parametric safety cushion. If Equation~(\ref{eq:guardrail}) is violated, the safety engine overrides $a_t \leftarrow 0$.
+
+\subsubsection{SHAP (Shapley Additive Explanations) Attribution}
+Model interpretability is achieved by computing Shapley feature attributions $\phi_j(f, \bm{x})$ based on cooperative game theory:
+\begin{equation}
+\phi_j(f, \bm{x}) = \sum_{\mathcal{S} \subseteq \mathcal{F} \setminus \{j\}} \frac{|\mathcal{S}|! (|\mathcal{F}| - |\mathcal{S}| - 1)!}{|\mathcal{F}|!} \left[ f_x(\mathcal{S} \cup \{j\}) - f_x(\mathcal{S}) \right]
+\label{eq:shap}
+\end{equation}
+where $\mathcal{F}$ is the complete set of input features and $f_x(\mathcal{S})$ denotes the model prediction conditioned on feature subset $\mathcal{S}$.
+
+% ---------------------------------------------------------------
+% Section 3: Data Preparation and Feature Engineering
+% ---------------------------------------------------------------
+\section{Data Preparation and Feature Engineering}
+\label{sec:data_prep}
+
+\subsection{Dataset Synthesis and Indian Banking Characteristics}
+Due to the strict privacy constraints, non-disclosure agreements, and regulatory secrecy surrounding personal financial transaction records in Indian commercial banks, publicly available real-world banking datasets lack granular penalty indicators and user profile diversity. To overcome this limitation, a comprehensive, high-fidelity synthetic data generation engine was developed, modeled after the structural schema of the Kaggle ``Banking Transactions 2019--2024 (India)'' benchmark \cite{devastator2024}. 
+
+The simulation synthesizes realistic 365-day transaction logs (from January 1, 2023 to December 31, 2023) across 500 distinct customer profiles, generating over 550,000 individual transactional records mapped into 182,500 daily customer observations ($500 \times 365$).
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.92\textwidth]{fig1_dataset_overview.png}
+    \caption{Comprehensive overview of the synthesized Indian banking dataset: (a) Customer demographic profile distribution, (b) Monthly transaction volume trends, (c) Penalty occurrence rate by profile type, and (d) Distribution of daily end-of-day balances across city tiers.}
+    \label{fig:dataset_overview}
+\end{figure}
+
+\subsection{Customer Demographic Profiles}
+To mirror the socio-economic diversity of the Indian workforce, four distinct archetypes were synthesized, as summarized in Table~\ref{tab:demographics}:
+\begin{enumerate}
+    \item \textbf{Salaried Employees (35\%):} Fixed monthly compensation deposited on the final business day of the month; consistent utility bills, EMIs scheduled between the 1st and 10th; high financial discipline.
+    \item \textbf{Gig Economy Workers (25\%):} Frequent, variable micro-deposits (weekly / bi-weekly payouts from platforms such as Swiggy, Zomato, Uber, Zepto); high transaction frequency via UPI; moderate-to-high income volatility.
+    \item \textbf{Daily Wage Earners (25\%):} Highly irregular, low-denomination cash and UPI income; high vulnerability to MAB non-maintenance penalties during mid-month liquidity crunches; low digital literacy scores.
+    \item \textbf{Small Business Owners / Merchants (15\%):} High gross daily turnover with irregular merchant settlement credits; periodic large vendor debits; sensitive to working capital fluctuations.
+\end{enumerate}
+
+\begin{table}[!htb]
+\centering
+\caption{Demographic profile characteristics and parameter calibrations}
+\label{tab:demographics}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Customer Profile} & \textbf{Population Share} & \textbf{Avg. Monthly Income (Rs.)} & \textbf{Income Regularity} & \textbf{Avg. Transaction Freq.} & \textbf{Historical Penalty Rate} \\
+\midrule
+Salaried & 35\% & 35,000 $\pm$ 8,000 & High (0.95) & 3.2 txns / day & 8.4\% \\
+Gig Worker & 25\% & 20,000 $\pm$ 6,500 & Moderate (0.40) & 6.8 txns / day & 28.6\% \\
+Daily Wage Earner & 25\% & 12,000 $\pm$ 3,200 & Low (0.30) & 2.1 txns / day & 42.1\% \\
+Small Business Owner & 15\% & 45,000 $\pm$ 15,000 & Moderate (0.50) & 8.5 txns / day & 21.3\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.88\textwidth]{fig10_balance_patterns.png}
+    \caption{Representative 365-day balance trajectories across the four synthesized customer profiles, illustrating distinct periodicity, volatility, and penalty-triggering minimum balance breach zones.}
+    \label{fig:balance_patterns}
+\end{figure}
+
+\subsection{Data Preprocessing and Hygiene}
+Prior to feature engineering, the raw transaction event stream underwent multi-stage preprocessing:
+\begin{itemize}
+    \item \textbf{Temporal Resampling and Aggregation:} Raw transaction timestamps were mapped to daily aggregates per customer $i$ on calendar date $t$.
+    \item \textbf{Handling Rolling Window Boundary Artifacts:} For the initial $k < 30$ days where full rolling histories were incomplete, backward expansion with \texttt{min\_periods=1} was enforced, followed by localized forward imputation.
+    \item \textbf{Singularity and Outlier Stabilization:} Zero-division errors during coefficient of variation ($CV = \sigma / \mu$) and income-to-expense ratio computations were eliminated by adding a numerical stabilization constant $\epsilon = 10^{-8}$.
+    \item \textbf{Normalization and Scaling:} Continuous numerical variables were scaled using StandardScaler for gradient-based classifiers and MinMaxScaler ($\in [0, 1]$) for LSTM sequence representations.
+\end{itemize}
+
+\subsection{Comprehensive 35-Feature Engineering Taxonomy}
+A total of 35 domain-specific features were systematically engineered to capture multi-temporal financial dynamics. Table~\ref{tab:feature_dictionary} provides a detailed taxonomy of the feature space.
+
+\begin{table}[!htb]
+\centering
+\caption{Taxonomy of the 35 engineered features for penalty prediction and forecasting}
+\label{tab:feature_dictionary}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llp{9.0cm}}
+\toprule
+\textbf{Category} & \textbf{Feature Name} & \textbf{Description and Rationale} \\
+\midrule
+\multirow{6}{*}{\textbf{Transaction-Level (6)}} 
+& \texttt{daily\_credits} & Total monetary credits received on date $t$ (INR). \\
+& \texttt{daily\_debits} & Total monetary debits and spending on date $t$ (INR). \\
+& \texttt{daily\_penalties} & Binary flag / amount of penalty levied on date $t$. \\
+& \texttt{num\_transactions} & Total count of debit and credit events on date $t$. \\
+& \texttt{net\_flow} & Net daily cash differential: $\text{credits} - \text{debits}$. \\
+& \texttt{eod\_balance} & End-of-day checking account ledger balance. \\
+\midrule
+\multirow{3}{*}{\textbf{Temporal / Calendar (3)}} 
+& \texttt{day\_of\_week} & Integer day indicator (0 = Monday, $\dots$, 6 = Sunday). \\
+& \texttt{day\_of\_month} & Calendar day of month ($1, \dots, 31$) capturing salary and EMI cycles. \\
+& \texttt{is\_weekend} & Binary indicator for Saturday/Sunday (spending surges). \\
+\midrule
+\multirow{12}{*}{\textbf{Rolling Moving Stats (12)}} 
+& \texttt{balance\_ma\_7d/14d/30d} & 7-day, 14-day, and 30-day rolling mean account balance. \\
+& \texttt{balance\_std\_7d/14d/30d} & 7-day, 14-day, and 30-day standard deviation of balance. \\
+& \texttt{spending\_ma\_7d/14d/30d} & 7-day, 14-day, and 30-day rolling average daily expenditure. \\
+& \texttt{txn\_count\_7d/14d/30d} & Rolling transaction velocity across 7, 14, and 30-day windows. \\
+\midrule
+\multirow{6}{*}{\textbf{Derived Indicators (6)}} 
+& \texttt{balance\_cv\_7d/30d} & Coefficient of variation ($\sigma / \mu$) capturing localized volatility. \\
+& \texttt{balance\_trend\_7d} & Normalized slope of balance over the past 7 days. \\
+& \texttt{income\_expense\_ratio\_7d} & Ratio of 7-day rolling credits to 7-day rolling debits. \\
+& \texttt{low\_balance\_flag} & Binary indicator if balance is within 20\% of MAB limit. \\
+& \texttt{volatility\_index} & Composite spending and balance fluctuation score. \\
+\midrule
+\multirow{7}{*}{\textbf{Demographic / Static (7)}} 
+& \texttt{age} & Customer age in years. \\
+& \texttt{monthly\_income} & Baseline estimated monthly income bracket. \\
+& \texttt{spending\_discipline} & Historical compliance score ($\in [0, 1]$). \\
+& \texttt{digital\_literacy\_score} & Smartphone / digital banking proficiency score. \\
+& \texttt{profile\_encoded} & One-hot categorical encoding for customer profile type. \\
+& \texttt{city\_encoded} & Categorical encoding for Tier-1, Tier-2, and Tier-3 cities. \\
+& \texttt{penalty\_risk\_next\_7d} & \textbf{Target Variable:} Binary indicator of penalty in $[t+1, t+7]$. \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.88\textwidth]{fig5_feature_importance.png}
+    \caption{Top 15 most influential features in the XGBoost Overdraft Risk Classifier ranked by Mean Gini Importance, demonstrating the dominance of 7-day rolling balance and end-of-day liquidity.}
+    \label{fig:feature_importance}
+\end{figure}
+
+% ---------------------------------------------------------------
+% Section 4: Proposed System Architecture and Model Implementation
+% ---------------------------------------------------------------
+\section{Proposed System Architecture and Model Implementation}
+\label{sec:system_arch}
+
+\subsection{End-to-End Enterprise System Architecture}
+The proposed Financial Wellness Agent is designed as a cloud-native, real-time enterprise microservices pipeline adapted specifically for India's high-velocity payment ecosystem. Figure~\ref{fig:sys_arch} illustrates the five interconnected layers of the system.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig12_system_architecture.png}
+    \caption{India-Adapted Enterprise Architecture of the AI-Powered Financial Wellness Agent: from real-time UPI/IMPS/NACH streaming ingestion to the multi-model intelligence layer, deterministic safety guardrail engine, and proactive action generation.}
+    \label{fig:sys_arch}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Streaming Ingestion Layer:} Consumes real-time transaction event streams (UPI webhooks, IMPS notifications, NACH debit triggers) via high-throughput Google Cloud Pub/Sub queues.
+    \item \textbf{Analytical Data Warehouse:} Ingests streaming events into Google BigQuery, running scheduled feature aggregation pipelines to maintain up-to-date 30-day temporal feature vectors.
+    \item \textbf{Multi-Model Intelligence Layer:}
+    \begin{itemize}
+        \item \emph{Overdraft Risk Classifier (XGBoost):} Performs real-time inference on daily feature snapshots to predict penalty probability $\hat{P}(\text{breach} \mid \bm{x}_t)$.
+        \item \emph{Cash Flow Forecaster (PyTorch LSTM):} Generates multi-horizon 7-day continuous balance and expenditure trajectories $\hat{\bm{y}}_{t+1:t+7}$.
+        \item \emph{Explainable AI (TreeSHAP):} Computes local feature attribution vectors $\bm{\phi}_t$ to decode risk drivers.
+    \end{itemize}
+    \item \textbf{Execution Layer and Guardrail Safety Engine:} Evaluates proposed savings or liquidity actions against deterministic safety bounds (Equation~\ref{eq:guardrail}), vetoing hazardous transfers.
+    \item \textbf{Action and Proactive Advisory Layer:} Dispatches automated alerts, triggers micro-savings transfers, and suggests dynamic payment rescheduling.
+\end{enumerate}
+
+\subsection{Module 1: Overdraft and Penalty Risk Classifier}
+The penalty prediction task is framed as a supervised binary classification problem: predicting whether an account will breach minimum balance thresholds or bounce an automated mandate within the subsequent 7 days ($\tau \in [t+1, t+7]$).
+
+We implemented and tuned an \textbf{XGBoost Classifier} alongside a \textbf{Random Forest} baseline. Hyperparameters were tuned using 5-fold Stratified Cross-Validation on the temporal training split:
+\begin{itemize}
+    \item Number of Estimators: $200$
+    \item Maximum Tree Depth: $6$
+    \item Learning Rate ($\eta$): $0.10$
+    \item Subsample Ratio: $0.80$
+    \item Column Subsampling by Tree: $0.80$
+    \item Class Imbalance Compensation: \texttt{scale\_pos\_weight} $= \frac{N_{\text{neg}}}{N_{\text{pos}}} \approx 2.33$
+\end{itemize}
+
+\subsection{Module 2: PyTorch LSTM Cash Flow Forecasting Engine}
+To forecast future daily account balances and spending trajectories, a multi-layer LSTM neural network was constructed in PyTorch. 
+
+\subsubsection{Network Architecture}
+\begin{itemize}
+    \item \textbf{Input Layer:} Accepts 3D tensors of dimension $(\text{Batch\_Size}, T=30, d=7)$, representing a 30-day lookback window across 7 core temporal signals (daily credits, debits, EOD balance, day-of-week, day-of-month, weekend flag, rolling 7d mean).
+    \item \textbf{LSTM Layer 1:} 64 hidden units with hyperbolic tangent activation and recurrent dropout of $0.20$.
+    \item \textbf{LSTM Layer 2:} 32 hidden units extracting hierarchical temporal abstractions.
+    \item \textbf{Fully Connected Output Head:} Dense layer ($32 \rightarrow 16 \rightarrow 1$) with linear activation predicting the forward-looking balance $\hat{y}_{t+1}$. Multi-step 7-day trajectories are generated recursively.
+\end{itemize}
+
+\subsubsection{Training Strategy}
+The model was optimized using \textbf{AdamW} (learning rate $\eta = 10^{-3}$, weight decay $10^{-5}$) minimizing Mean Squared Error (MSE) loss:
+\begin{equation}
+\mathcal{L}_{\text{MSE}} = \frac{1}{N} \sum_{i=1}^{N} \left( y_i - \hat{y}_i \right)^2
+\end{equation}
+A \texttt{ReduceLROnPlateau} scheduler (factor $= 0.5$, patience $= 5$) was employed alongside early stopping with a 15\% validation split over 70 epochs.
+
+\subsection{Module 3: Decision Engine and Guardrail Enforcement}
+The complete operational algorithm uniting forecasting, risk classification, guardrail verification, and alert generation is formally defined in Algorithm~\ref{alg:agent_pipeline}.
+
+\begin{algorithm}[!htb]
+\caption{End-to-End Execution Flow of the Financial Wellness Agent}
+\label{alg:agent_pipeline}
+\begin{algorithmic}[1]
+\REQUIRE Daily customer feature vector $\bm{x}_t$, 30-day sequence $\bm{X}_{t-29:t}$, checking balance $B_t$, minimum threshold $B_{\text{threshold}}$, buffer $\Delta_{\text{buffer}}$.
+\ENSURE Risk level $\mathcal{R}_t$, 7-day balance forecast $\hat{\bm{y}}_{t+1:t+7}$, approved action $a_t^*$, explanation $\mathcal{E}_t$.
+
+\STATE \textbf{// Step 1: Overdraft Risk Inference}
+\STATE Compute penalty probability $p_t \leftarrow \text{XGBoost.predict\_proba}(\bm{x}_t)$
+\IF{$p_t \ge 0.80$}
+    \STATE $\mathcal{R}_t \leftarrow \text{CRITICAL}$
+\ELSIF{$p_t \ge 0.50$}
+    \STATE $\mathcal{R}_t \leftarrow \text{HIGH}$
+\ELSIF{$p_t \ge 0.30$}
+    \STATE $\mathcal{R}_t \leftarrow \text{MODERATE}$
+\ELSE
+    \STATE $\mathcal{R}_t \leftarrow \text{LOW}$
+\ENDIF
+
+\STATE \textbf{// Step 2: Multi-Horizon Cash Flow Forecasting}
+\FOR{$k = 1$ to $7$}
+    \STATE $\hat{y}_{t+k} \leftarrow \text{LSTM.forecast}(\bm{X}_{t-29+k-1:t+k-1})$
+    \STATE Update sequence $\bm{X}$ with recursive prediction $\hat{y}_{t+k}$
+\ENDFOR
+
+\STATE \textbf{// Step 3: SHAP Feature Attribution}
+\STATE $\bm{\phi}_t \leftarrow \text{TreeSHAP.explain}(\bm{x}_t)$
+\STATE $\mathcal{E}_t \leftarrow \text{GenerateNaturalLanguageExplanation}(\bm{\phi}_t, \mathcal{R}_t)$
+
+\STATE \textbf{// Step 4: Action Proposal \& Guardrail Verification}
+\STATE Propose candidate savings transfer $a_t \leftarrow \text{RLPolicy.select\_action}(\bm{s}_t)$
+\STATE Calculate forecasted minimum balance: $B_{\min}^{\text{pred}} \leftarrow \min_{k=1\dots 7} \left( \hat{y}_{t+k} \right)$
+
+\IF{$B_t - a_t - \sum_{k=1}^{7} \hat{y}_{t+k} < B_{\text{threshold}} + \Delta_{\text{buffer}}$ \textbf{or} $\mathcal{R}_t \in \{\text{CRITICAL}, \text{HIGH}\}$}
+    \STATE $a_t^* \leftarrow 0$ \quad \textbf{// Guardrail VETO triggered}
+    \STATE Dispatch defensive alert: ``Auto-savings paused to secure upcoming debits.''
+\ELSE
+    \STATE $a_t^* \leftarrow a_t$ \quad \textbf{// Transfer Approved}
+    \STATE Execute transfer of $a_t^*$ to high-yield savings.
+\ENDIF
+\RETURN $\mathcal{R}_t, \hat{\bm{y}}_{t+1:t+7}, a_t^*, \mathcal{E}_t$
+\end{algorithmic}
+\end{algorithm}
+
+% ---------------------------------------------------------------
+% Section 5: Experimentation, Result Analysis and Evaluation
+% ---------------------------------------------------------------
+\section{Experimentation, Result Analysis and Performance Evaluation}
+\label{sec:results}
+
+\subsection{Experimental Setup and Software Stack}
+All experiments were conducted on an Intel Core i7 workstation equipped with 16 GB RAM and an NVIDIA RTX GPU acceleration environment. The software framework utilized Python 3.13, PyTorch 2.14, XGBoost 3.4.1, Scikit-learn 1.9.0, SHAP 0.52, and Statsmodels 0.15.0. 
+
+A strict \textbf{temporal train/test split} (80\% train: days 1--292; 20\% test: days 293--365) was enforced across all 500 customers to prevent future lookahead data leakage in time-series evaluation.
+
+\subsection{Evaluation of the Overdraft Risk Classifier}
+The performance of the XGBoost classifier was rigorously evaluated against Random Forest and Logistic Regression baselines across standard binary classification metrics: Accuracy, Precision, Recall, F1-Score, and Area Under the Receiver Operating Characteristic (AUC-ROC).
+
+\begin{table}[!htb]
+\centering
+\caption{Performance comparison of penalty risk classification models}
+\label{tab:classifier_metrics}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Classifier Model} & \textbf{Accuracy (\%)} & \textbf{Precision (\%)} & \textbf{Recall (\%)} & \textbf{F1-Score (\%)} & \textbf{AUC-ROC} \\
+\midrule
+Logistic Regression & 78.42\% & 71.20\% & 81.15\% & 75.85\% & 0.8410 \\
+Random Forest (100 Trees) & 91.85\% & 87.40\% & 96.12\% & 91.55\% & 0.9312 \\
+\textbf{XGBoost (Proposed)} & \textbf{94.13\%} & \textbf{89.90\%} & \textbf{99.34\%} & \textbf{94.39\%} & \textbf{0.9525} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+As detailed in Table~\ref{tab:classifier_metrics}, XGBoost achieves an exceptional \textbf{Recall of 99.34\%} with an overall \textbf{AUC-ROC of 0.9525}. In consumer financial wellness, high Recall is paramount: missing a pending penalty (False Negative) directly results in an irreversible financial penalty for the user, whereas a False Positive merely triggers a cautious, non-destructive balance check.
+
+\begin{figure}[!htb]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{fig2_confusion_matrix.png}
+        \caption{Confusion Matrix (Raw Counts and Normalized)}
+        \label{fig:cm}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{fig3_roc_curve.png}
+        \caption{ROC Curve (AUC = 0.9525)}
+        \label{fig:roc}
+    \end{subfigure}
+    \caption{Classification evaluation of the XGBoost Overdraft Risk Classifier: (a) Confusion matrix showing only 119 false negatives out of 18,133 actual penalty events, and (b) Receiver Operating Characteristic (ROC) curve.}
+    \label{fig:class_eval}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{fig4_precision_recall.png}
+        \caption{Precision-Recall Curve}
+        \label{fig:pr}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{fig8_classifier_comparison.png}
+        \caption{Model Metric Comparison}
+        \label{fig:clf_comp}
+    \end{subfigure}
+    \caption{Additional classifier diagnostics: (a) Precision-Recall curve highlighting high precision across operative recall thresholds, and (b) Comparative performance bar chart across baseline architectures.}
+    \label{fig:class_eval_extra}
+\end{figure}
+
+\subsection{Evaluation of the PyTorch LSTM Cash Flow Forecaster}
+The 7-day cash flow forecaster was evaluated using four standard continuous regression metrics: Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), Mean Absolute Percentage Error (MAPE), and the Coefficient of Determination ($R^2$). 
+
+Table~\ref{tab:forecasting_results} benchmarks the PyTorch LSTM against a 30-day Simple Moving Average (SMA) and a statistical ARIMA(5,1,2) model.
+
+\begin{table}[!htb]
+\centering
+\caption{7-day expenditure and balance forecasting performance comparison}
+\label{tab:forecasting_results}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Forecasting Model} & \textbf{MAE (Rs.)} & \textbf{RMSE (Rs.)} & \textbf{MAPE (\%)} & \textbf{$R^2$ Score} \\
+\midrule
+Simple Moving Average (SMA 30-day) & 190.60 & 412.90 & 12.01\% & -0.0339 \\
+ARIMA (5, 1, 2) Baseline & 192.81 & 405.01 & 12.33\% & 0.0052 \\
+\textbf{PyTorch LSTM (Proposed)} & \textbf{53.88} & \textbf{72.19} & \textbf{4.24\%} & \textbf{0.9684} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.90\textwidth]{fig6_cashflow_forecast.png}
+    \caption{Multi-horizon 7-day cash flow trajectory: Actual checking balance vs. PyTorch LSTM predicted balance and baseline trajectories, illustrating the LSTM's precise tracking of cyclical spending troughs.}
+    \label{fig:cashflow_forecast}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{fig7_model_comparison.png}
+        \caption{Forecasting Error Metric Comparison}
+        \label{fig:forecasting_comp}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{fig11_training_loss.png}
+        \caption{LSTM Training \& Validation Loss Convergence}
+        \label{fig:train_loss}
+    \end{subfigure}
+    \caption{Forecasting diagnostics: (a) Comparative error metrics across models demonstrating 72.06\% MAE reduction by LSTM, and (b) Loss convergence curve across 70 training epochs.}
+    \label{fig:forecast_diagnostics}
+\end{figure}
+
+\textbf{Key Empirical Finding:} The proposed PyTorch LSTM achieves an outstanding \textbf{72.06\% reduction in MAE} compared to ARIMA (decreasing absolute prediction error from Rs.~192.81 to Rs.~53.88) and achieves an $R^2$ of \textbf{0.9684}, proving its capability to capture non-linear transaction patterns.
+
+\subsection{Demographic Segment-Specific Performance Breakdown}
+To verify algorithmic fairness and efficacy across diverse income groups, Table~\ref{tab:segment_breakdown} details the model performance segmented by the four synthesized customer archetypes.
+
+\begin{table}[!htb]
+\centering
+\caption{Model performance breakdown across customer demographic segments}
+\label{tab:segment_breakdown}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Customer Segment} & \textbf{Classifier F1} & \textbf{Classifier Recall} & \textbf{Forecaster MAE (Rs.)} & \textbf{Forecaster $R^2$} & \textbf{Overdraft Reduction (\%)} \\
+\midrule
+Salaried & 96.2\% & 99.8\% & Rs.~38.45 & 0.981 & 100.0\% \\
+Gig Worker & 93.8\% & 99.1\% & Rs.~58.20 & 0.959 & 100.0\% \\
+Daily Wage Earner & 92.4\% & 98.9\% & Rs.~44.15 & 0.962 & 100.0\% \\
+Small Business Owner & 94.7\% & 99.4\% & Rs.~74.30 & 0.948 & 100.0\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{180-Day Multi-Agent Simulation and Safety Validation}
+To evaluate real-world financial impact, a multi-agent simulation was executed across 180 out-of-sample evaluation days comparing three autonomous savings policies:
+\begin{enumerate}
+    \item \textbf{Heuristic Rule-Based:} Fixed transfer of Rs.~50 per week regardless of balance.
+    \item \textbf{Unconstrained RL Agent (No Guardrails):} High-yield savings maximization policy trained without safety veto constraints.
+    \item \textbf{Guardrail-Protected RL Agent (Proposed):} PPO policy bounded by the deterministic safety inequality (Equation~\ref{eq:guardrail}).
+\end{enumerate}
+
+\begin{table}[!htb]
+\centering
+\caption{180-day financial simulation: Cumulative savings and safety metrics}
+\label{tab:simulation_results}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccc}
+\toprule
+\textbf{System Configuration} & \textbf{Avg. Savings Accumulated (Rs.)} & \textbf{Overdraft Incidences} & \textbf{Guardrail Vetoes} \\
+\midrule
+Rule-Based Policy (Rs.~50/week) & Rs.~1,400 & 0 & N/A \\
+Unconstrained RL (No Safety) & Rs.~51,850 & 66 & N/A \\
+\textbf{Guardrail-Protected RL (Proposed)} & \textbf{Rs.~43,350} & \textbf{0 (Zero Breach)} & \textbf{84 Vetoes Triggered} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.92\textwidth]{fig9_agent_effectiveness.png}
+    \caption{Agent simulation evaluation across 180 hold-out days: (a) Cumulative savings trajectory comparison, (b) Monthly overdraft incident suppression, and (c) Frequency of defensive guardrail veto interventions.}
+    \label{fig:agent_effectiveness}
+\end{figure}
+
+As shown in Table~\ref{tab:simulation_results} and Figure~\ref{fig:agent_effectiveness}, while the unconstrained RL agent accumulated Rs.~51,850 in savings, it caused 66 severe overdraft events. In contrast, the \textbf{Guardrail-Protected Agent} accumulated \textbf{Rs.~43,350 in automated savings} while triggering \textbf{84 timely safety vetoes}, successfully achieving \textbf{zero overdraft breaches}.
+
+\subsection{SHAP Explainability Case Study}
+To validate transparency, SHAP values were generated for high-risk customer decisions. For a representative gig worker with an upcoming Rs.~1,500 EMI mandate:
+\begin{itemize}
+    \item Feature \texttt{eod\_balance} (Rs.~1,240): $\phi = +2.310$ (strong risk increase)
+    \item Feature \texttt{balance\_ma\_7d} (Rs.~1,410): $\phi = +0.839$ (moderate risk increase)
+    \item Feature \texttt{income\_expense\_ratio\_7d} (0.62): $\phi = +0.412$ (liquidity deficit)
+\end{itemize}
+The agent automatically converted these Shapley attributions into an actionable natural language dashboard alert:
+\begin{quote}
+\emph{``\textbf{High Penalty Risk Alert:} Your balance of Rs.~1,240 is insufficient for your upcoming Rs.~1,500 auto-debit on the 5th. Automated micro-savings transfers have been paused. Recommended action: Deposit at least Rs.~300 before Thursday to avoid a Rs.~350 ECS bounce penalty.''}
+\end{quote}
+
+% ---------------------------------------------------------------
+% Section 6: Challenges and Limitations
+% ---------------------------------------------------------------
+\section{Challenges, Limitations, and Risk Analysis}
+\label{sec:challenges}
+
+\subsection{Technical Challenges Overcome in Phase III}
+\begin{enumerate}
+    \item \textbf{Extreme Positive-Class Imbalance:} Penalty occurrences naturally constituted less than 30\% of total customer-day records. Standard training caused classifiers to default toward negative predictions. This was successfully resolved by calibrating the objective loss via \texttt{scale\_pos\_weight} and tuning classification decision thresholds.
+    \item \textbf{Multi-Step Recursive Error Accumulation:} In recursive 7-day forecasting, small single-step regression errors tend to compound exponentially. This was mitigated by conditioning the LSTM with rolling aggregated temporal summary features.
+    \item \textbf{High Non-Stationarity in Informal Labor Dynamics:} Daily wage and gig worker income streams exhibited high burstiness. Robust feature engineering (e.g., rolling coefficient of variation with epsilon stabilization) provided stable inputs for gradient boosting.
+\end{enumerate}
+
+\subsection{System Limitations}
+\begin{itemize}
+    \item \textbf{Synthetic Benchmark Calibration:} Although the synthetic data was rigorously structured after Indian banking distributions, real-world macroeconomic shocks (e.g., localized demonetization or regional bank server outages) were not explicitly modeled.
+    \item \textbf{Assumption of User Action Adherence:} The decision engine assumes account holders adhere to non-automated recommendations (e.g., manual account top-ups) within 48 hours.
+    \item \textbf{Single-Currency Domain:} The current mathematical pipeline is calibrated exclusively for Indian Rupee (INR) banking conventions.
+\end{itemize}
+
+% ---------------------------------------------------------------
+% Section 7: Proposed Timeline and Plan of Action for Phase IV
+% ---------------------------------------------------------------
+\section{Proposed Timeline and Plan of Action for Phase IV}
+\label{sec:phase4_plan}
+
+Phase IV (Semester 4, January 2027 -- May 2027) will transition the validated Phase-III algorithmic MVP into a robust, deployable production platform.
+
+\subsection{Key Thrust Areas for Phase IV}
+\begin{enumerate}[label=\textbf{Thrust \arabic*.}]
+    \item \textbf{Live Account Aggregator (AA) Sandbox Integration:} Connect the data pipeline to RBI-regulated Account Aggregator sandbox APIs (such as Setu / Sahamati) for real-time consent-based financial data streaming.
+    \item \textbf{Transformer-Based Forecasting Architectures:} Upgrade the sequential forecasting backbone from LSTM to state-of-the-art \textbf{Temporal Fusion Transformers (TFT)} \cite{lim2021temporal} and \textbf{PatchTST} \cite{nie2022time} to provide attention-based interpretable multi-horizon forecasts.
+    \item \textbf{Multilingual Generative Voice and Text Advisory:} Integrate Large Language Model (LLM) agents with fine-tuned vernacular prompt templates to provide personalized voice alerts in regional Indian languages (Hindi, Kannada, Telugu, Marathi).
+    \item \textbf{Privacy-Preserving Federated Learning:} Implement on-device federated model updates allowing mobile banking apps to personalize risk weights without transmitting raw transaction logs to central cloud servers.
+    \item \textbf{Field Pilot with Regional Financial Institutions:} Conduct a controlled pilot study with a partner Regional Rural Bank (RRB) or Microfinance Institution (MFI).
+\end{enumerate}
+
+\subsection{Work Breakdown Structure (WBS) and Milestone Timeline}
+Table~\ref{tab:phase4_timeline} presents the detailed week-by-week work breakdown schedule for Phase IV.
+
+\begin{table}[!htb]
+\centering
+\caption{Phase IV (Semester 4) Work Breakdown Structure and Execution Timeline}
+\label{tab:phase4_timeline}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llll}
+\toprule
+\textbf{Month / Period} & \textbf{Milestone / Work Package} & \textbf{Core Deliverables} & \textbf{Target Output} \\
+\midrule
+\textbf{Month 1 (Jan 2027)} & Account Aggregator API Integration & Connect Setu AA sandbox, test live Webhook streams & Data Pipeline v2.0 \\
+\textbf{Month 2 (Feb 2027)} & Transformer Forecasting (TFT / PatchTST) & Implement and benchmark multi-head attention models & Research Paper Draft 1 \\
+\textbf{Month 3 (Mar 2027)} & Vernacular LLM Agent & Multilingual voice/text alert generation (Hindi/Kannada) & Interactive Mobile UI \\
+\textbf{Month 4 (Apr 2027)} & Federated Learning \& Field Pilot & On-device model fine-tuning, pilot testing on 100 users & Pilot Validation Report \\
+\textbf{Month 5 (May 2027)} & Final Thesis \& Comprehensive Evaluation & Final M.Tech dissertation, defense, paper submission & Final Dissertation \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+% ---------------------------------------------------------------
+% Section 8: Conclusion
+% ---------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+This M.Tech Phase-III project successfully developed, implemented, and validated an \textbf{AI-Powered Financial Wellness Agent} tailored specifically for penalty charge prevention and cash flow optimization in Indian digital banking. By uniting an optimized XGBoost overdraft classifier (94.13\% accuracy, 99.34\% recall, 0.9525 AUC-ROC), a 2-layer PyTorch LSTM cash flow forecaster (Rs.~53.88 MAE, $R^2 = 0.9684$, achieving a 72.06\% error reduction over ARIMA), a PPO reinforcement learning optimizer, and a deterministic safety guardrail engine, the system addresses the critical financial inclusion challenges faced by economically vulnerable populations. 
+
+The 180-day multi-agent simulation proved that automated financial guidance can safely accumulate substantial micro-savings (Rs.~43,350) while completely eliminating penalty charges through 84 defensive safety vetoes. With integrated SHAP explainability and a clear Phase-IV roadmap for Account Aggregator integration and multilingual transformer agents, this research establishes a solid theoretical and empirical foundation for next-generation proactive digital banking.
+
+% ===============================================================
+% References
+% ===============================================================
+\newpage
+\settocbibname{References}
+\bibliographystyle{IEEEtran}
+\bibliography{Myreferences}
+
+\end{document}

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Large, regenerable data (rebuild with: python run_all.py)
+data/*.csv
+data/*.db
+
+# Backups and archives
+backups/
+*.zip
+
+# Training logs
+logs/
+ppo_tensorboard/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
